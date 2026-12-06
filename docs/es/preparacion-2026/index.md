@@ -16,7 +16,7 @@ image: /logo.webp
 
 # Preparación ISO 20022 para 2026
 
-**100 días** hasta el **14 de noviembre de 2026**, a 2026-08-06.
+**En vigor** desde el **14 de noviembre de 2026**.
 
 En esa fecha, las direcciones postales totalmente no estructuradas dejarán de aceptarse en los mensajes de pago SWIFT CBPR+ y en la biblioteca de validación CHAPS del Banco de Inglaterra. Ese mismo día entran en vigor otros dos cambios, y en noviembre de 2027 llega un conjunto mayor.
 

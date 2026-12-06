@@ -3,6 +3,7 @@
   "en": {
     "title": "2026 ISO 20022 readiness",
     "countdown": "**{days} days** to **14 November 2026**, as at {date}.",
+    "live": "**Live** since **14 November 2026**.",
     "lead": "On that date, fully unstructured postal addresses stop being accepted in SWIFT CBPR+ payment messages and by the Bank of England's CHAPS validation library. Two other changes land the same day, and a larger set follows in November 2027.",
     "trust": "Every rule below carries an identifier, an effective date, an authoritative source and a test fixture, so nothing here has to be taken on trust.",
     "h_affected": "Are you affected?",
@@ -66,6 +67,7 @@
   "fr": {
     "title": "Conformité ISO 20022 2026",
     "countdown": "**{days} jours** avant le **14 novembre 2026**, au {date}.",
+    "live": "**En vigueur** depuis le **14 novembre 2026**.",
     "lead": "À cette date, les adresses postales entièrement non structurées cesseront d'être acceptées dans les messages de paiement SWIFT CBPR+ et par la bibliothèque de validation CHAPS de la Banque d'Angleterre. Deux autres changements interviennent le même jour, et un ensemble plus vaste suit en novembre 2027.",
     "h_affected": "Êtes-vous concerné ?",
     "affected_intro": "Vous êtes concerné si vous émettez des paiements CBPR+ ou CHAPS contenant une adresse postale pour une partie quelconque.",
@@ -129,6 +131,7 @@
   "de": {
     "title": "ISO 20022 Readiness 2026",
     "countdown": "**{days} Tage** bis zum **14. November 2026**, Stand {date}.",
+    "live": "**In Kraft** seit dem **14. November 2026**.",
     "lead": "An diesem Tag werden vollständig unstrukturierte Postanschriften in SWIFT-CBPR+-Zahlungsnachrichten und von der CHAPS-Validierungsbibliothek der Bank of England nicht mehr akzeptiert. Zwei weitere Änderungen treten am selben Tag in Kraft, ein größeres Paket folgt im November 2027.",
     "h_affected": "Sind Sie betroffen?",
     "affected_intro": "Sie sind betroffen, wenn Sie CBPR+- oder CHAPS-Zahlungen senden, die für eine beliebige Partei eine Postanschrift enthalten.",
@@ -192,6 +195,7 @@
   "es": {
     "title": "Preparación ISO 20022 para 2026",
     "countdown": "**{days} días** hasta el **14 de noviembre de 2026**, a {date}.",
+    "live": "**En vigor** desde el **14 de noviembre de 2026**.",
     "lead": "En esa fecha, las direcciones postales totalmente no estructuradas dejarán de aceptarse en los mensajes de pago SWIFT CBPR+ y en la biblioteca de validación CHAPS del Banco de Inglaterra. Ese mismo día entran en vigor otros dos cambios, y en noviembre de 2027 llega un conjunto mayor.",
     "h_affected": "¿Le afecta?",
     "affected_intro": "Le afecta si envía pagos CBPR+ o CHAPS que contengan una dirección postal para cualquier parte.",
@@ -255,6 +259,7 @@
   "it": {
     "title": "Conformità ISO 20022 2026",
     "countdown": "**{days} giorni** al **14 novembre 2026**, al {date}.",
+    "live": "**In vigore** dal **14 novembre 2026**.",
     "lead": "Da quella data gli indirizzi postali completamente non strutturati non saranno più accettati nei messaggi di pagamento SWIFT CBPR+ né dalla libreria di validazione CHAPS della Bank of England. Lo stesso giorno entrano in vigore altre due modifiche, e a novembre 2027 ne seguirà un insieme più ampio.",
     "h_affected": "Sei interessato?",
     "affected_intro": "Sei interessato se invii pagamenti CBPR+ o CHAPS contenenti un indirizzo postale per una qualsiasi parte.",
@@ -318,6 +323,7 @@
   "nl": {
     "title": "ISO 20022-gereedheid 2026",
     "countdown": "**{days} dagen** tot **14 november 2026**, per {date}.",
+    "live": "**Van kracht** sinds **14 november 2026**.",
     "lead": "Vanaf die datum worden volledig ongestructureerde postadressen niet meer geaccepteerd in SWIFT CBPR+-betaalberichten en door de CHAPS-validatiebibliotheek van de Bank of England. Diezelfde dag gaan nog twee wijzigingen in, en in november 2027 volgt een groter pakket.",
     "h_affected": "Bent u betrokken?",
     "affected_intro": "U valt eronder als u CBPR+- of CHAPS-betalingen verstuurt met een postadres voor een van de partijen.",
@@ -381,6 +387,7 @@
   "pt": {
     "title": "Preparação ISO 20022 para 2026",
     "countdown": "**{days} dias** até **14 de novembro de 2026**, em {date}.",
+    "live": "**Em vigor** desde **14 de novembro de 2026**.",
     "lead": "Nessa data, os endereços postais totalmente não estruturados deixam de ser aceites nas mensagens de pagamento SWIFT CBPR+ e pela biblioteca de validação CHAPS do Banco de Inglaterra. No mesmo dia entram em vigor outras duas alterações, e em novembro de 2027 segue-se um conjunto maior.",
     "h_affected": "Isto afeta-o?",
     "affected_intro": "Está abrangido se enviar pagamentos CBPR+ ou CHAPS que contenham um endereço postal para qualquer parte.",
@@ -444,6 +451,7 @@
   "pl": {
     "title": "Gotowość ISO 20022 na 2026",
     "countdown": "**{days} dni** do **14 listopada 2026**, stan na {date}.",
+    "live": "**Obowiązuje** od **14 listopada 2026**.",
     "lead": "Od tego dnia adresy pocztowe całkowicie niestrukturalne przestaną być akceptowane w komunikatach płatniczych SWIFT CBPR+ oraz przez bibliotekę walidacyjną CHAPS Banku Anglii. Tego samego dnia wchodzą w życie dwie inne zmiany, a w listopadzie 2027 nastąpi szerszy zestaw.",
     "h_affected": "Czy to Państwa dotyczy?",
     "affected_intro": "Dotyczy to Państwa, jeśli wysyłają Państwo płatności CBPR+ lub CHAPS zawierające adres pocztowy którejkolwiek ze stron.",
@@ -507,6 +515,7 @@
   "ro": {
     "title": "Pregătire ISO 20022 pentru 2026",
     "countdown": "**{days} zile** până la **14 noiembrie 2026**, la data de {date}.",
+    "live": "**În vigoare** de la **14 noiembrie 2026**.",
     "lead": "De la acea dată, adresele poștale complet nestructurate nu vor mai fi acceptate în mesajele de plată SWIFT CBPR+ și de biblioteca de validare CHAPS a Băncii Angliei. În aceeași zi intră în vigoare alte două modificări, iar în noiembrie 2027 urmează un set mai amplu.",
     "h_affected": "Vă afectează?",
     "affected_intro": "Vă afectează dacă trimiteți plăți CBPR+ sau CHAPS care conțin o adresă poștală pentru oricare dintre părți.",
@@ -570,6 +579,7 @@
   "cs": {
     "title": "Připravenost na ISO 20022 v roce 2026",
     "countdown": "**{days} dní** do **14. listopadu 2026**, k datu {date}.",
+    "live": "**V platnosti** od **14. listopadu 2026**.",
     "lead": "Od tohoto dne přestanou být zcela nestrukturované poštovní adresy přijímány v platebních zprávách SWIFT CBPR+ i validační knihovnou CHAPS Bank of England. Téhož dne nabývají účinnosti další dvě změny a v listopadu 2027 následuje rozsáhlejší soubor.",
     "h_affected": "Týká se to vás?",
     "affected_intro": "Týká se to vás, pokud odesíláte platby CBPR+ nebo CHAPS obsahující poštovní adresu kterékoli strany.",
@@ -633,6 +643,7 @@
   "sv": {
     "title": "ISO 20022-beredskap 2026",
     "countdown": "**{days} dagar** till **14 november 2026**, per {date}.",
+    "live": "**I kraft** sedan **14 november 2026**.",
     "lead": "Från det datumet accepteras inte längre helt ostrukturerade postadresser i SWIFT CBPR+-betalningsmeddelanden eller av Bank of Englands CHAPS-valideringsbibliotek. Samma dag träder ytterligare två ändringar i kraft, och i november 2027 följer en större uppsättning.",
     "h_affected": "Berörs du?",
     "affected_intro": "Du berörs om du skickar CBPR+- eller CHAPS-betalningar som innehåller en postadress för någon part.",
@@ -696,6 +707,7 @@
   "ru": {
     "title": "Готовность к ISO 20022 в 2026 году",
     "countdown": "**{days} дн.** до **14 ноября 2026 года**, по состоянию на {date}.",
+    "live": "**Действует** с **14 ноября 2026 года**.",
     "lead": "С этой даты полностью неструктурированные почтовые адреса перестанут приниматься в платёжных сообщениях SWIFT CBPR+ и библиотекой валидации CHAPS Банка Англии. В тот же день вступают в силу ещё два изменения, а в ноябре 2027 года последует более широкий набор.",
     "h_affected": "Касается ли это вас?",
     "affected_intro": "Это касается вас, если вы отправляете платежи CBPR+ или CHAPS, содержащие почтовый адрес любой из сторон.",
@@ -759,6 +771,7 @@
   "uk": {
     "title": "Готовність до ISO 20022 у 2026 році",
     "countdown": "**{days} дн.** до **14 листопада 2026 року**, станом на {date}.",
+    "live": "**Діє** з **14 листопада 2026 року**.",
     "lead": "Із цієї дати повністю неструктуровані поштові адреси перестануть прийматися в платіжних повідомленнях SWIFT CBPR+ та бібліотекою валідації CHAPS Банку Англії. Того ж дня набувають чинності ще дві зміни, а в листопаді 2027 року — ширший набір.",
     "h_affected": "Чи стосується це вас?",
     "affected_intro": "Це стосується вас, якщо ви надсилаєте платежі CBPR+ або CHAPS, що містять поштову адресу будь-якої сторони.",
@@ -822,6 +835,7 @@
   "tr": {
     "title": "2026 ISO 20022 hazırlığı",
     "countdown": "**14 Kasım 2026**'ya **{days} gün**, {date} itibarıyla.",
+    "live": "**14 Kasım 2026** tarihinden beri **yürürlükte**.",
     "lead": "Bu tarihten itibaren tamamen yapılandırılmamış posta adresleri SWIFT CBPR+ ödeme mesajlarında ve İngiltere Merkez Bankası'nın CHAPS doğrulama kütüphanesinde kabul edilmeyecektir. Aynı gün iki değişiklik daha yürürlüğe girer, Kasım 2027'de ise daha geniş bir set gelir.",
     "h_affected": "Bu sizi ilgilendiriyor mu?",
     "affected_intro": "Herhangi bir taraf için posta adresi içeren CBPR+ veya CHAPS ödemeleri gönderiyorsanız kapsamdasınız.",
@@ -885,6 +899,7 @@
   "ar": {
     "title": "الجاهزية لمعيار ISO 20022 لعام 2026",
     "countdown": "**{days} يومًا** حتى **14 نوفمبر 2026**، حتى تاريخ {date}.",
+    "live": "**ساري المفعول** منذ **14 نوفمبر 2026**.",
     "lead": "اعتبارًا من ذلك التاريخ، لن تُقبل العناوين البريدية غير المهيكلة بالكامل في رسائل الدفع SWIFT CBPR+ ولا من مكتبة التحقق CHAPS التابعة لبنك إنجلترا. ويسري في اليوم نفسه تغييران آخران، وتليها مجموعة أوسع في نوفمبر 2027.",
     "h_affected": "هل يعنيك هذا؟",
     "affected_intro": "يعنيك هذا إذا كنت ترسل مدفوعات CBPR+ أو CHAPS تتضمن عنوانًا بريديًا لأي طرف.",
@@ -948,6 +963,7 @@
   "he": {
     "title": "מוכנות ל-ISO 20022 לשנת 2026",
     "countdown": "**{days} ימים** ל-**14 בנובמבר 2026**, נכון ל-{date}.",
+    "live": "**בתוקף** מאז **14 בנובמבר 2026**.",
     "lead": "החל מאותו מועד, כתובות דואר בלתי מובנות לחלוטין לא יתקבלו עוד בהודעות תשלום SWIFT CBPR+ ולא בספריית האימות CHAPS של בנק אנגליה. באותו יום נכנסים לתוקף שני שינויים נוספים, ובנובמבר 2027 יגיע מערך רחב יותר.",
     "h_affected": "האם זה נוגע לך?",
     "affected_intro": "זה נוגע לך אם אתה שולח תשלומי CBPR+ או CHAPS הכוללים כתובת דואר עבור צד כלשהו.",
@@ -1011,6 +1027,7 @@
   "hi": {
     "title": "2026 के लिए ISO 20022 तैयारी",
     "countdown": "**14 नवंबर 2026** तक **{days} दिन**, {date} तक की स्थिति।",
+    "live": "**14 नवंबर 2026** से **लागू**।",
     "lead": "उस तिथि से पूर्णतः असंरचित डाक पते SWIFT CBPR+ भुगतान संदेशों में और बैंक ऑफ इंग्लैंड की CHAPS सत्यापन लाइब्रेरी द्वारा स्वीकार नहीं किए जाएंगे। उसी दिन दो अन्य परिवर्तन भी लागू होते हैं, और नवंबर 2027 में एक बड़ा समूह आता है।",
     "h_affected": "क्या यह आप पर लागू होता है?",
     "affected_intro": "यदि आप किसी भी पक्ष के डाक पते सहित CBPR+ या CHAPS भुगतान भेजते हैं, तो यह आप पर लागू होता है।",
@@ -1074,6 +1091,7 @@
   "bn": {
     "title": "২০২৬-এর জন্য ISO 20022 প্রস্তুতি",
     "countdown": "**১৪ নভেম্বর ২০২৬** পর্যন্ত **{days} দিন**, {date} অনুযায়ী।",
+    "live": "**১৪ নভেম্বর ২০২৬** থেকে **কার্যকর**।",
     "lead": "ওই তারিখ থেকে সম্পূর্ণ অসংগঠিত ডাক ঠিকানা SWIFT CBPR+ পেমেন্ট বার্তায় এবং ব্যাংক অব ইংল্যান্ডের CHAPS যাচাই লাইব্রেরিতে আর গ্রহণ করা হবে না। একই দিনে আরও দুটি পরিবর্তন কার্যকর হয়, এবং নভেম্বর ২০২৭-এ বৃহত্তর একটি সেট আসে।",
     "h_affected": "এটি কি আপনার ক্ষেত্রে প্রযোজ্য?",
     "affected_intro": "যদি আপনি কোনো পক্ষের ডাক ঠিকানাসহ CBPR+ বা CHAPS পেমেন্ট পাঠান, তবে এটি আপনার ক্ষেত্রে প্রযোজ্য।",
@@ -1137,6 +1155,7 @@
   "id": {
     "title": "Kesiapan ISO 20022 untuk 2026",
     "countdown": "**{days} hari** menuju **14 November 2026**, per {date}.",
+    "live": "**Berlaku** sejak **14 November 2026**.",
     "lead": "Mulai tanggal tersebut, alamat pos yang sepenuhnya tidak terstruktur tidak lagi diterima dalam pesan pembayaran SWIFT CBPR+ maupun oleh pustaka validasi CHAPS Bank of England. Dua perubahan lain berlaku pada hari yang sama, dan rangkaian yang lebih besar menyusul pada November 2027.",
     "h_affected": "Apakah ini memengaruhi Anda?",
     "affected_intro": "Anda termasuk dalam cakupan jika mengirim pembayaran CBPR+ atau CHAPS yang memuat alamat pos untuk pihak mana pun.",
@@ -1200,6 +1219,7 @@
   "th": {
     "title": "ความพร้อม ISO 20022 ปี 2026",
     "countdown": "อีก **{days} วัน** ถึง **14 พฤศจิกายน 2026** ณ วันที่ {date}",
+    "live": "**มีผลบังคับใช้แล้ว** ตั้งแต่ **14 พฤศจิกายน 2026**",
     "lead": "ตั้งแต่วันดังกล่าว ที่อยู่ทางไปรษณีย์ที่ไม่มีโครงสร้างโดยสมบูรณ์จะไม่ได้รับการยอมรับในข้อความชำระเงิน SWIFT CBPR+ และโดยไลบรารีตรวจสอบ CHAPS ของธนาคารแห่งอังกฤษอีกต่อไป ในวันเดียวกันยังมีการเปลี่ยนแปลงอีกสองรายการ และชุดที่ใหญ่กว่าจะตามมาในเดือนพฤศจิกายน 2027",
     "h_affected": "เรื่องนี้เกี่ยวข้องกับคุณหรือไม่",
     "affected_intro": "คุณอยู่ในขอบเขตหากคุณส่งการชำระเงิน CBPR+ หรือ CHAPS ที่มีที่อยู่ทางไปรษณีย์ของคู่สัญญาฝ่ายใดก็ตาม",
@@ -1263,6 +1283,7 @@
   "vi": {
     "title": "Sẵn sàng ISO 20022 cho 2026",
     "countdown": "**{days} ngày** đến **14 tháng 11 năm 2026**, tính đến {date}.",
+    "live": "**Có hiệu lực** từ **14 tháng 11 năm 2026**.",
     "lead": "Từ ngày đó, địa chỉ bưu chính hoàn toàn phi cấu trúc sẽ không còn được chấp nhận trong thông điệp thanh toán SWIFT CBPR+ và bởi thư viện kiểm tra CHAPS của Ngân hàng Anh. Hai thay đổi khác cũng có hiệu lực cùng ngày, và một nhóm lớn hơn sẽ đến vào tháng 11 năm 2027.",
     "h_affected": "Điều này có ảnh hưởng đến bạn không?",
     "affected_intro": "Bạn thuộc phạm vi áp dụng nếu gửi thanh toán CBPR+ hoặc CHAPS có chứa địa chỉ bưu chính của bất kỳ bên nào.",
@@ -1326,6 +1347,7 @@
   "ja": {
     "title": "2026年 ISO 20022 対応",
     "countdown": "**2026年11月14日**まで**あと{days}日**（{date}時点）。",
+    "live": "**2026年11月14日**から**施行中**。",
     "lead": "同日以降、完全非構造化の郵便住所は SWIFT CBPR+ の支払メッセージおよびイングランド銀行の CHAPS 検証ライブラリで受け付けられなくなります。同日には他に 2 つの変更が施行され、2027年11月にはより大きな変更群が続きます。",
     "h_affected": "影響を受けますか",
     "affected_intro": "いずれかの当事者の郵便住所を含む CBPR+ または CHAPS 支払を送信している場合、対象となります。",
@@ -1389,6 +1411,7 @@
   "ko": {
     "title": "2026년 ISO 20022 준비",
     "countdown": "**2026년 11월 14일**까지 **{days}일**({date} 기준).",
+    "live": "**2026년 11월 14일**부터 **시행 중**.",
     "lead": "해당 일자부터 완전 비구조화 우편 주소는 SWIFT CBPR+ 지급 메시지와 영란은행의 CHAPS 검증 라이브러리에서 더 이상 허용되지 않습니다. 같은 날 두 가지 변경이 추가로 시행되며, 2027년 11월에는 더 큰 변경 묶음이 뒤따릅니다.",
     "h_affected": "해당되시나요?",
     "affected_intro": "어느 당사자든 우편 주소가 포함된 CBPR+ 또는 CHAPS 지급을 보내신다면 적용 대상입니다.",
@@ -1452,6 +1475,7 @@
   "zh": {
     "title": "2026 年 ISO 20022 就绪",
     "countdown": "距 **2026 年 11 月 14 日** 还有 **{days} 天**（截至 {date}）。",
+    "live": "自 **2026 年 11 月 14 日** 起**已生效**。",
     "lead": "自该日起，完全非结构化的邮政地址将不再被 SWIFT CBPR+ 支付报文以及英格兰银行的 CHAPS 校验库接受。同一天还有另外两项变更生效，2027 年 11 月将有更大范围的变更。",
     "h_affected": "这是否影响到您",
     "affected_intro": "如果您发送的 CBPR+ 或 CHAPS 支付中包含任一当事方的邮政地址，即属适用范围。",
@@ -1515,6 +1539,7 @@
   "zh-tw": {
     "title": "2026 年 ISO 20022 就緒",
     "countdown": "距 **2026 年 11 月 14 日** 還有 **{days} 天**（截至 {date}）。",
+    "live": "自 **2026 年 11 月 14 日** 起**已生效**。",
     "lead": "自該日起，完全非結構化的郵政地址將不再被 SWIFT CBPR+ 付款訊息以及英格蘭銀行的 CHAPS 驗證程式庫接受。同一天另有兩項變更生效，2027 年 11 月將有更大範圍的變更。",
     "h_affected": "這是否影響到您",
     "affected_intro": "若您傳送的 CBPR+ 或 CHAPS 付款中包含任一當事方的郵政地址，即屬適用範圍。",
@@ -1578,6 +1603,7 @@
   "ha": {
     "title": "Shirye-shiryen ISO 20022 na 2026",
     "countdown": "**Kwana {days}** zuwa **14 ga Nuwamba 2026**, ya zuwa {date}.",
+    "live": "**Yana aiki** tun **14 ga Nuwamba 2026**.",
     "lead": "Daga wannan rana, adireshin gidan waya da ba shi da tsari gaba ɗaya ba za a ƙara karɓarsa a saƙonnin biyan kuɗi na SWIFT CBPR+ ko kuma laburaren tabbatarwa na CHAPS na Bankin Ingila. A rana ɗaya wasu canje-canje biyu suna fara aiki, kuma babban rukuni zai biyo baya a Nuwamba 2027.",
     "h_affected": "Shin wannan ya shafe ka?",
     "affected_intro": "Ya shafe ka idan kana aika biyan kuɗi na CBPR+ ko CHAPS da ke ɗauke da adireshin gidan waya na kowane ɓangare.",
@@ -1641,6 +1667,7 @@
   "tl": {
     "title": "Kahandaan sa ISO 20022 para sa 2026",
     "countdown": "**{days} araw** bago ang **14 Nobyembre 2026**, sa {date}.",
+    "live": "**Ipinatutupad na** mula **14 Nobyembre 2026**.",
     "lead": "Mula sa petsang iyon, hindi na tatanggapin ang ganap na hindi nakabalangkas na postal address sa mga mensahe ng bayad na SWIFT CBPR+ at ng CHAPS validation library ng Bank of England. Sa parehong araw ay may dalawa pang pagbabago, at susunod ang mas malaking hanay sa Nobyembre 2027.",
     "h_affected": "Naaapektuhan ka ba nito?",
     "affected_intro": "Kasama ka sa saklaw kung nagpapadala ka ng mga bayad na CBPR+ o CHAPS na naglalaman ng postal address para sa kahit sinong partido.",
@@ -1704,6 +1731,7 @@
   "yo": {
     "title": "Ìmúrasílẹ̀ ISO 20022 fún 2026",
     "countdown": "**Ọjọ́ {days}** sí **14 November 2026**, ní {date}.",
+    "live": "**Ó ti bẹ̀rẹ̀** láti **14 November 2026**.",
     "lead": "Láti ọjọ́ yẹn, àwọn àdírẹ́sì ìfìwéránṣẹ́ tí kò ní ètò rárá kò ní jẹ́ ìtẹ́wọ́gbà mọ́ nínú àwọn ìránṣẹ́ ìsanwó SWIFT CBPR+ àti nípasẹ̀ ilé-ìkàwé ìjẹ́rìísí CHAPS ti Bank of England. Ní ọjọ́ kan náà, ìyípadà méjì mìíràn tún bẹ̀rẹ̀, ìtòlẹ́sẹẹsẹ tí ó tóbi jù yóò sì tẹ̀lé ní November 2027.",
     "h_affected": "Ṣé ó kàn ọ́?",
     "affected_intro": "Ó kàn ọ́ bí o bá ń fi àwọn ìsanwó CBPR+ tàbí CHAPS tí ó ní àdírẹ́sì ìfìwéránṣẹ́ fún ẹgbẹ́ èyíkéyìí ránṣẹ́.",

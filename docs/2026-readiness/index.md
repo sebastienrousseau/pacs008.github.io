@@ -16,7 +16,7 @@ image: /logo.webp
 
 # 2026 ISO 20022 readiness
 
-**100 days** to **14 November 2026**, as at 2026-08-06.
+**Live** since **14 November 2026**.
 
 On that date, fully unstructured postal addresses stop being accepted in SWIFT CBPR+ payment messages and by the Bank of England's CHAPS validation library. Two other changes land the same day, and a larger set follows in November 2027.
 
