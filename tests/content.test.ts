@@ -248,6 +248,19 @@ describe("Content truth: readiness hub translation", () => {
     expect(wrong, `locales not showing their translated title: ${wrong.join(", ")}`).toEqual([]);
   });
 
+  // The deadline has passed: every locale says the change is live, in its own
+  // language, instead of counting down to a date behind it.
+  it("every locale hub shows the Live status, not a countdown", () => {
+    const wrong: string[] = [];
+    for (const locale of ["en", ...LOCALES]) {
+      const html = locale === "en" ? readPage("2026-readiness") : readLocalePage(locale, "2026-readiness");
+      const text = textOf(html);
+      const live = hubCopy[locale]?.live?.replace(/\*\*/g, "");
+      if (!live || !text.includes(live)) wrong.push(locale);
+    }
+    expect(wrong, `locales not showing the Live status: ${wrong.join(", ")}`).toEqual([]);
+  });
+
   // The single most consequential sentence on the page: reading the mandate as
   // "structured only" turns a Town+Country change into an address re-modelling
   // programme. It must survive translation in every locale.

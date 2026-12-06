@@ -16,7 +16,7 @@ image: /logo.webp
 
 # Conformité ISO 20022 2026
 
-**100 jours** avant le **14 novembre 2026**, au 2026-08-06.
+**En vigueur** depuis le **14 novembre 2026**.
 
 À cette date, les adresses postales entièrement non structurées cesseront d'être acceptées dans les messages de paiement SWIFT CBPR+ et par la bibliothèque de validation CHAPS de la Banque d'Angleterre. Deux autres changements interviennent le même jour, et un ensemble plus vaste suit en novembre 2027.
 

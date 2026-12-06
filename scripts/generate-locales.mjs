@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { slugFor, SLUGGED_ROUTES } from "./route-slugs.mjs";
+import { readinessStatus } from "./readiness-status.mjs";
 import { fileURLToPath } from "node:url";
 
 /**
@@ -73,11 +74,7 @@ function openapiEndpoints() {
  */
 function readinessHubBody(localeKey) {
   const c = hubCopy(localeKey);
-  const DEADLINE = "2026-11-14";
   const buildDate = new Date().toISOString().slice(0, 10);
-  const days = Math.round(
-    (Date.parse(DEADLINE + "T00:00:00Z") - Date.parse(buildDate + "T00:00:00Z")) / 86400000
-  );
 
   const addressRules = RULE_REGISTRY.rules.filter((r) => /ADDR/.test(r.id));
   const fixtures = addressRules
@@ -91,7 +88,7 @@ function readinessHubBody(localeKey) {
 
   return `# ${c.title}
 
-${c.countdown.replace("{days}", days).replace("{date}", buildDate)}
+${readinessStatus(c, buildDate)}
 
 ${c.lead}
 
