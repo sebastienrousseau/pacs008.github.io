@@ -126,7 +126,7 @@ lang: en-GB
 layout: page
 date: "${governance.verification_date}"
 lastUpdated: true
-image: /logo.webp
+image: https://cloudcdn.pro/pacs008/v1/icons/512x512.webp
 canonical: /trust/
 robots: "index, follow"
 draft: false
@@ -303,7 +303,7 @@ lang: en-GB
 layout: page
 date: "${governance.verification_date}"
 lastUpdated: true
-image: /logo.webp
+image: https://cloudcdn.pro/pacs008/v1/icons/512x512.webp
 canonical: /accessibility/
 robots: "index, follow"
 draft: false
@@ -494,7 +494,7 @@ lang: ${LOCALE_LANG[locale]}
 layout: page
 date: "${governance.verification_date}"
 lastUpdated: true
-image: /logo.webp
+image: https://cloudcdn.pro/pacs008/v1/icons/512x512.webp
 canonical: ${pathFor(locale, "catalogue")}
 robots: "index, follow"
 draft: false
@@ -587,7 +587,7 @@ lang: ${LOCALE_LANG[locale]}
 layout: page
 date: "${governance.verification_date}"
 lastUpdated: true
-image: /logo.webp
+image: https://cloudcdn.pro/pacs008/v1/icons/512x512.webp
 canonical: ${pathFor(locale, "scheme-changes")}
 robots: "index, follow"
 draft: false
@@ -630,7 +630,7 @@ lang: ${LOCALE_LANG[locale]}
 layout: page
 date: "${governance.verification_date}"
 lastUpdated: true
-image: /logo.webp
+image: https://cloudcdn.pro/pacs008/v1/icons/512x512.webp
 canonical: ${pathFor(locale, "design-partners")}
 robots: "index, follow"
 draft: false

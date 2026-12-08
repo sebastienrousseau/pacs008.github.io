@@ -916,3 +916,55 @@ not yet filed.
 
 0.0.48 dropped `<message_type>` and the other placeholders from the CLI
 usage block on the API reference; 0.0.72 renders them.
+
+## D-016: The layouts are the Settlement gallery theme
+
+**Date:** 2026-12-08
+**Status:** Implemented (theme pin pending)
+
+### Problem
+
+`_layouts/` held three self-contained pages (page, index, try) of 300 to
+1,400 lines each, every one carrying its own copy of the header, footer,
+CSS and scripts, with the brand written into the markup. The ssg-themes
+gallery accepts a site's layouts as a theme only when they pass its full
+gates: one shared base with header and footer partials, the gallery's
+colour tokens with a Display P3 block, a light/dark/system mode control,
+AAA contrast, 44px targets, reflow at 320px, no third-party requests in
+the theme and a page-weight budget. There is no lighter tier for sites.
+
+### Decision
+
+`_layouts/` is now `themes/settlement` from ssg-themes.github.io,
+byte-identical (`make theme-sync`, checked in CI once `THEME_SHA` is
+pinned). The theme is anonymous: the site name, logo, menus, footer,
+labels and CSP extras live in `data/site-chrome.json`, and
+`scripts/patch-ssg-frontmatter.mjs` writes them into the front matter of
+every page in `docs_build/`, which `config.toml` now names as
+`content_dir`. Before this, ssg read `docs/` directly and the patch
+script's output was never used.
+
+- **The workbench** is content, not a layout: `data/workbench.html` is the
+  body of every `/live/` page under the theme's `app` layout, with its
+  scripts in `page_scripts`. It gains the shared header, so the search
+  button no longer overlaps the call to action.
+- **Skeletonic** is the v3 core the gallery requires, shipped with the
+  theme and fingerprinted by ssg. `static/css/skeletonic.min.css` (v2) is
+  gone; `data/skeletonic.json` records the new hash.
+- **Copy buttons and the on-page contents** move from
+  `static/js/pacs008-copy.js` and `pacs008-toc.js` into the theme's
+  `main.js`, with their labels from front matter.
+- **Code colours** stay on the dark code window, lightened where needed so
+  every token clears 7:1; the test checks the ratio, not fixed hex values.
+- **A bug fixed on the way:** `fix-ssg-html.mjs` unescaped the whole body,
+  turning the escaped `&lt;` of XML samples into live tags. The layouts
+  emit the body raw, so that pass is gone.
+- **The CSP** loses `form-action https://formspree.io`; no page has a form.
+- **The review date** is now written: the old layouts hard-coded
+  "2026-07-27", so `fillReviewDate` never ran. It reads the governance date
+  from `data/product-manifest.json` and formats it in the page's language.
+- **Long menu labels wrap** (German, Russian, Tagalog) instead of running
+  under the brand; Tagalog overflowed the old header at 1440px.
+- **Asset URLs retired:** `/css/skeletonic.min.css`, `/js/pacs008-copy.js`
+  and `/js/pacs008-toc.js` are no longer published. No page links them;
+  every page URL, locale and redirect stub is unchanged (1,119 HTML files).

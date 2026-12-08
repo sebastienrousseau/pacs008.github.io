@@ -5,7 +5,7 @@ lang: bn-BD
 layout: page
 date: "2026-07-28"
 lastUpdated: true
-image: /logo.webp
+image: https://cloudcdn.pro/pacs008/v1/icons/512x512.webp
 canonical: /bn/catalogue/
 robots: "index, follow"
 draft: false

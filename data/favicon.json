@@ -11,23 +11,21 @@
   "cdn_hotlink_block": {
     "status": "resolved 2026-07-30",
     "url": "https://cloudcdn.pro/pacs008/v1/favicon.ico",
-    "was": "403 Cloudflare error 1011 for any cross-site Referer, so the URL could not render as a page icon. Path-independent: it applied to every raster extension Hotlink Protection covers (gif/ico/jpg/jpeg/png/bmp) and not to svg or webp \u2014 which is the only reason the .svg nav logo ever worked.",
+    "was": "403 Cloudflare error 1011 for any cross-site Referer, so the URL could not render as a page icon. Path-independent: it applied to every raster extension Hotlink Protection covers (gif/ico/jpg/jpeg/png/bmp) and not to svg or webp — which is the only reason the .svg nav logo ever worked.",
     "fix": "A Cloudflare Configuration Rule sets hotlink_protection=off for /pacs008/*.",
     "side_effect": "Hotlink Protection is now off for that whole prefix for any referrer, so those assets can be hotlinked by third parties. Narrowing it to this origin would need a WAF rule on http.referer instead.",
     "verify": "npm run check:cdn-icon"
   },
   "fallback": {
-    "file": "static/favicon.ico",
-    "why": "Browsers request /favicon.ico at the site root regardless of declarations. Keeping it means that if the CDN blocks again the icon degrades to the identical image instead of disappearing \u2014 which is what happened the first time and took three attempts to diagnose."
+    "redirect": "/favicon.ico 301 https://cloudcdn.pro/pacs008/v1/favicon.ico",
+    "why": "Browsers request /favicon.ico at the site root regardless of declarations. Every image is served from cloudcdn.pro, so the root path is a 301 to the CDN asset (written to public/_redirects by scripts/generate-redirects.mjs) rather than a same-origin copy."
   },
-  "fallback_bytes": 45675,
-  "fallback_sha256": "fd062615ab158d0d49effa8b1b3b779c0e712fb9d2eba8941230cc5d379aec54",
   "apple_touch_icon": {
     "file": "static/apple-touch-icon.png",
-    "why": "Not available on the CDN, and Safari does not accept SVG for apple-touch-icon \u2014 this is what was missing on iOS. Derived from frame [3] (256x256) of the canonical .ico, resized to 180x180 with alpha removed, because iOS composites it onto the home screen and ignores transparency.",
+    "why": "The CDN's icons/180x180.png keeps its transparent background, which iOS composites onto black, and Safari does not accept SVG for apple-touch-icon. Derived from frame [3] (256x256) of the canonical .ico, resized to 180x180 with alpha removed. Stays local until an opaque 180x180 icon is published on cloudcdn.pro.",
     "bytes": 13514,
     "sha256": "70f497ddf91a2930e99ead021bffe027c5c56415c3b0024f36367f67025aad22"
   },
-  "replaced_stale_icon": "The favicon.ico previously committed was a different, older logo \u2014 a teal sunburst rather than the current waves-and-sun mark \u2014 so the live root favicon was stale artwork as well as the declarations being broken.",
-  "note": "The nav logo also loads from the CDN, deliberately. That was never the defect."
+  "replaced_stale_icon": "The favicon.ico previously committed was a different, older logo — a teal sunburst rather than the current waves-and-sun mark — so the live root favicon was stale artwork as well as the declarations being broken.",
+  "note": "The nav logo, the manifest icons and the social card also load from the CDN."
 }

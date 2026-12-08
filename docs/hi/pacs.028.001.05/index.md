@@ -11,7 +11,7 @@ display: standalone
 background_color: "#ffffff"
 theme_color: "#084a53"
 lastUpdated: true
-image: /logo.webp
+image: https://cloudcdn.pro/pacs008/v1/icons/512x512.webp
 faq:
   - question: "Should pacs.028 be sent after every payment?"
     answer: "Usually no. It works best as a targeted exception tool, not as blanket traffic."

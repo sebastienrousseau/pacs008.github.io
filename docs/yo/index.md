@@ -4,7 +4,7 @@ description: "Ṣẹ̀dá, ṣàyẹ̀wò, àti fi àwọn ìfiránṣẹ́ ìsa
 lang: "yo-NG"
 author: "Sebastien Rousseau"
 lastUpdated: true
-image: "/logo.webp"
+image: "https://cloudcdn.pro/pacs008/v1/icons/512x512.webp"
 imageAlt: "pacs008"
 canonical: "/yo/"
 robots: "index, follow"

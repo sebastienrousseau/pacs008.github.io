@@ -4,7 +4,7 @@ description: "Generování, validace a doručování platebních zpráv ISO 2002
 lang: "cs-CZ"
 author: "Sebastien Rousseau"
 lastUpdated: true
-image: "/logo.webp"
+image: "https://cloudcdn.pro/pacs008/v1/icons/512x512.webp"
 imageAlt: "pacs008"
 canonical: "/cs/"
 robots: "index, follow"

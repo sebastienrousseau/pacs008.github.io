@@ -69,6 +69,9 @@ if [ -d static ]; then
   cp -R static/* public/ 2>/dev/null || true
 fi
 
+# Fixes ssg does not make: nested copies, the 404 page, security.txt
+node scripts/post-build.mjs
+
 # Clean up temporary build directory
 rm -rf docs_build
 

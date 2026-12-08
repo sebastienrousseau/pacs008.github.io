@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync, existsSync } from "fs";
+import { readFileSync, readdirSync, existsSync } from "fs";
 import { resolve } from "path";
 import { createHash } from "crypto";
-import { allCss, readPage, DIST } from "./helpers";
+import { allCss, readLayout, readPage, DIST } from "./helpers";
 
 describe("Responsive: viewport", () => {
   it("pages should set a responsive viewport", () => {
@@ -113,18 +113,25 @@ describe("Styling: Skeletonic framework", () => {
     readFileSync(resolve(__dirname, "../data/skeletonic.json"), "utf-8")
   );
 
-  it("is vendored at the recorded version and hash", () => {
-    const file = resolve(__dirname, "../static/css/skeletonic.min.css");
-    expect(existsSync(file), "skeletonic.min.css is not vendored").toBe(true);
+  /** The fingerprinted copy ssg publishes from _layouts/. */
+  function shipped(): string {
+    const name = readdirSync(DIST).find((f) => /^skeletonic\.min\.[0-9a-f]{8}\.css$/.test(f));
+    expect(name, "no fingerprinted skeletonic.min.css in public/").toBeDefined();
+    return name!;
+  }
+
+  it("is the theme's copy at the recorded version and hash", () => {
+    const file = resolve(__dirname, "..", meta.file);
+    expect(existsSync(file), `${meta.file} is missing`).toBe(true);
     const raw = readFileSync(file);
     expect(createHash("sha256").update(raw).digest("hex")).toBe(meta.sha256);
     expect(raw.length).toBe(meta.bytes);
   });
 
   it("ships and is linked from every content page", () => {
-    expect(existsSync(resolve(DIST, "css/skeletonic.min.css"))).toBe(true);
+    const name = shipped();
     const missing = [".", "about", "live", "trust", "fr/essayer", "ar", "ja/about"]
-      .filter((r) => !readPage(r).includes("skeletonic.min.css"));
+      .filter((r) => !readPage(r).includes(`/${name}`));
     expect(missing, `pages without the framework: ${missing.join(", ")}`).toEqual([]);
   });
 
@@ -136,7 +143,7 @@ describe("Styling: Skeletonic framework", () => {
    * the framework would start overriding the site instead.
    */
   it("keeps its rules inside @layer so the site's own CSS still wins", () => {
-    const css = readFileSync(resolve(DIST, "css/skeletonic.min.css"), "utf-8");
+    const css = readFileSync(resolve(DIST, shipped()), "utf-8");
     expect(css).toMatch(/@layer\s+skeletonic/);
     // And the site's own stylesheet must not be inside a layer, or the
     // precedence relationship inverts.
@@ -145,8 +152,8 @@ describe("Styling: Skeletonic framework", () => {
 
   it("loads before the site stylesheet, so source order matches intent", () => {
     const head = readPage("about").split("</head>")[0];
-    const skeletonic = head.indexOf("skeletonic.min.css");
-    const own = head.search(/_csp\/[a-f0-9]+\.css/);
+    const skeletonic = head.indexOf("skeletonic.min.");
+    const own = head.search(/\/styles\.[0-9a-f]{8}\.css/);
     expect(skeletonic).toBeGreaterThan(-1);
     expect(own).toBeGreaterThan(-1);
     expect(skeletonic, "skeletonic must be linked before the site stylesheet").toBeLessThan(own);
@@ -156,7 +163,7 @@ describe("Styling: Skeletonic framework", () => {
   // would be blocked and widening the policy is the worse trade.
   it("is self-hosted rather than loaded from a third party", () => {
     const head = readPage("about").split("</head>")[0];
-    expect(head).toContain('href="/css/skeletonic.min.css"');
+    expect(head).toMatch(/href="\/skeletonic\.min\.[0-9a-f]{8}\.css"/);
     expect(head).not.toMatch(/href="https?:\/\/[^"]*skeletonic/);
   });
 });
@@ -189,16 +196,13 @@ describe("Styling: favicon", () => {
    * Referer saw 200.
    *
    * This suite is offline and cannot prove the CDN is still reachable; that is
-   * `npm run check:cdn-icon`. What it can prove is that the fallback which makes
-   * a future re-block a degradation rather than an outage is still in place.
+   * `npm run check:cdn-icon`. Every image is served from cloudcdn.pro, so the
+   * root path browsers request anyway is a 301 to the CDN asset, not a copy.
    */
-  it("keeps the same-origin fallback that survives a CDN re-block", () => {
-    const file = resolve(DIST, "favicon.ico");
-    expect(existsSync(file), "/favicon.ico fallback is missing").toBe(true);
-    const raw = readFileSync(file);
-    expect(raw.length).toBe(meta.fallback_bytes ?? raw.length);
-    // Identical to the declared CDN asset, so a fallback shows the same image.
-    expect(createHash("sha256").update(raw).digest("hex")).toBe(meta.fallback_sha256);
+  it("sends the root /favicon.ico to the CDN asset", () => {
+    expect(existsSync(resolve(DIST, "favicon.ico")), "/favicon.ico is a same-origin copy").toBe(false);
+    const redirects = readFileSync(resolve(DIST, "_redirects"), "utf-8");
+    expect(redirects).toContain(`/favicon.ico ${meta.canonical} 301`);
   });
 
   it("records how to restore the CDN path if it is blocked again", () => {
@@ -206,8 +210,9 @@ describe("Styling: favicon", () => {
     expect(meta.cdn_hotlink_block.verify).toBe("npm run check:cdn-icon");
   });
 
-  // Safari needs a PNG here, and the CDN has none — this is the asset whose
-  // absence caused the original report.
+  // Safari needs an opaque PNG here, and the CDN has none: its 180x180 icon
+  // keeps a transparent background. This asset's absence caused the original
+  // report.
   it("ships an apple-touch-icon PNG, which the CDN does not provide", () => {
     expect(existsSync(resolve(DIST, "apple-touch-icon.png"))).toBe(true);
     const raw = readFileSync(resolve(DIST, "apple-touch-icon.png"));
@@ -219,9 +224,6 @@ describe("Styling: favicon", () => {
     }
   });
 
-  // Browsers request this path regardless of declarations. The mirror must stay
-  // byte-identical to the canonical asset, or the root request and the declared
-  // icon would show different images.
   // No SVG icon anywhere: that is what Safari could not render.
   it("never declares an SVG as an icon", () => {
     for (const route of [".", "about", "live"]) {
@@ -242,45 +244,34 @@ describe("Responsive: mobile navigation", () => {
   const css = allCss();
 
   /**
-   * Regression: _layouts/try.html shipped a five-item navigation with no
-   * collapse — no burger, no toggle, two media queries against page.html's
-   * fourteen. Its minimum width was ~748px, so mobile Chrome widened the layout
-   * viewport to fit it and zoomed the whole page out. The reported symptom was
-   * text clipped at the leading edge.
-   *
-   * Measured properly by `npm run mobile`, which drives real device metrics over
-   * CDP. This asserts the mechanism that fix depends on, so it cannot be removed
-   * without a test failing even when nobody runs the browser check.
+   * Regression: the workbench once shipped a five-item navigation with no
+   * collapse, so mobile Chrome widened the layout viewport to fit it and
+   * zoomed the whole page out. Every page now shares the theme header, whose
+   * menu control is a real button (WAI-ARIA disclosure), measured properly by
+   * `npm run mobile`. This asserts the mechanism that fix depends on.
    */
-  it("every layout with a nav can collapse it", () => {
-    // Assert the markup, not the string: `ap-burger` also appears in the CSS,
-    // so a substring check passes with the control deleted — which it did, and
-    // left the menu collapsed with no way to open it.
-    for (const layout of ["page", "try"]) {
-      const src = readFileSync(resolve(__dirname, `../_layouts/${layout}.html`), "utf-8");
-      expect(src, `${layout}.html has no burger label element`).toMatch(
-        /<label[^>]*class="ap-burger"[^>]*for="ap-menu-toggle"|<label[^>]*for="ap-menu-toggle"[^>]*class="ap-burger"/
-      );
-      expect(src, `${layout}.html has no toggle input`).toMatch(
-        /<input[^>]*id="ap-menu-toggle"/
-      );
-    }
+  it("the shared header has a menu control for its navigation", () => {
+    const src = readLayout("header.html");
+    expect(src, "header.html has no menu button").toMatch(
+      /<button[^>]*class="nav-toggle"[^>]*id="navToggle"[^>]*aria-expanded="false"[^>]*aria-controls="navMenu"/
+    );
+    expect(src, "header.html has no controlled menu").toMatch(/<nav[^>]*id="navMenu"/);
   });
 
   // The collapse hides the menu; the control is what reopens it. Losing the
   // control is not an overflow fault, so the overflow check cannot catch it —
   // the built pages have to be asserted directly.
-  it("ships the burger control on the built pages, not just in the layouts", () => {
+  it("ships the menu control on the built pages, not just in the layouts", () => {
     for (const route of [".", "about", "live", "fr/essayer"]) {
       const html = readPage(route);
-      expect(html, `${route} has no burger control`).toMatch(/class="?ap-burger"?/);
-      expect(html, `${route} has no toggle input`).toMatch(/id="?ap-menu-toggle"?/);
+      expect(html, `${route} has no menu control`).toMatch(/id="?navToggle"?/);
+      expect(html, `${route} has no controlled menu`).toMatch(/id="?navMenu"?/);
     }
   });
 
   it("hides the horizontal menu below the desktop breakpoint", () => {
     // The rule that actually does the collapsing.
-    expect(css).toMatch(/@media[^{]*max-width:\s*1180px[^{]*\{[^]*?\.ap-burger\s*\{\s*display:\s*inline-flex/);
+    expect(css).toMatch(/@media[^{]*max-width:\s*1180px[^{]*\{[^]*?\.nav-toggle\s*\{\s*display:\s*inline-flex/);
   });
 
   /**
@@ -302,29 +293,27 @@ describe("Responsive: mobile navigation", () => {
 });
 
 describe("Styling: brand logo", () => {
-  const logo = resolve(DIST, "logo.webp");
+  const CDN_ICON = /^https:\/\/cloudcdn\.pro\/pacs008\/v1\/icons\/(192x192|512x512)\.webp$/;
 
   /**
    * Regression: /logo.webp was a different, older mark — a teal sunburst rather
-   * than the current waves-and-sun logo. It is used by the homepage nav, the
-   * workbench nav and the PWA manifest icon, so three surfaces showed the wrong
-   * brand while content pages showed the right one.
+   * than the current waves-and-sun logo — used by the homepage nav, the
+   * workbench nav and the PWA manifest icon. Those surfaces now load the CDN's
+   * icon renditions of the current mark, so no local copy can go stale.
    */
-  it("ships at the size the PWA manifest declares", () => {
-    expect(existsSync(logo)).toBe(true);
+  it("declares CDN icons, at their sizes, in the PWA manifest", () => {
+    expect(existsSync(resolve(DIST, "logo.webp")), "a local logo.webp ships again").toBe(false);
     const manifest = JSON.parse(readFileSync(resolve(DIST, "manifest.json"), "utf-8"));
-    const icon = (manifest.icons ?? []).find((i: any) => i.src.includes("logo.webp"));
-    expect(icon, "manifest does not reference logo.webp").toBeTruthy();
-    expect(icon.sizes).toBe("512x512");
+    const icons = manifest.icons ?? [];
+    expect(icons.map((i: any) => i.sizes).sort()).toEqual(["192x192", "512x512"]);
+    for (const icon of icons) {
+      expect(icon.src).toMatch(CDN_ICON);
+      expect(icon.src).toContain(icon.sizes);
+    }
   });
 
-  it("is the current brand, not the superseded mark", () => {
-    // The old file was 66,712 bytes of teal-sunburst artwork. The current mark,
-    // rendered from the same source as the favicon, is far smaller. A byte-size
-    // assertion is crude but it is the one check that fails if the old asset
-    // returns, without adding an image-diff dependency.
-    const bytes = readFileSync(logo).length;
-    expect(bytes).toBeLessThan(30_000);
-    expect(bytes).toBeGreaterThan(2_000);
+  // The workbench shares the theme header, so its logo is the same CDN mark.
+  it("loads the workbench nav logo from the CDN", () => {
+    expect(readPage("live")).toMatch(/<img[^>]*src="?https:\/\/cloudcdn\.pro\/pacs008\/v1\/logos\/pacs008\.svg/);
   });
 });

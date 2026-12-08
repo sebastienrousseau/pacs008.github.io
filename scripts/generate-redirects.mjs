@@ -1,5 +1,14 @@
 /**
- * Redirect stubs for every URL a slug change moved.
+ * Redirects for every URL a slug change moved.
+ *
+ * Workers static assets read public/_redirects, so the host answers each moved
+ * URL with a real 301 before any file is looked up. That list is written here,
+ * with the old path in its three forms (/x, /x/ and /x/index.html), so a
+ * moved page is one permanent hop from wherever a link points.
+ *
+ * The stubs below stay as the fallback for any host that ignores _redirects,
+ * and because the build's checks and tests use them to know where a moved
+ * URL goes.
  *
  * The site published /fr/2026-readiness/ and its 260 siblings from March 2026
  * until the localised slugs landed. Those URLs are in search indexes, in the
@@ -7,13 +16,15 @@
  * Pages serves static files and cannot issue a 301, so the only way an old URL
  * keeps working is a file at the old path that sends the reader on.
  *
- * Each stub carries three signals, because they do different jobs:
+ * Each stub carries two signals, because they do different jobs:
  *
  *   meta refresh       an instant refresh, which Google treats as a permanent
  *                      redirect, and which moves a reader without JavaScript
  *   rel=canonical      names the same target, so the two signals agree
- *   location.replace   moves everyone else without a history entry, so Back
- *                      returns to where they came from rather than bouncing
+ *
+ * It is a complete page for ssg audit: a CSP that allows nothing (a stub
+ * loads nothing and runs no script, so the old location.replace is gone),
+ * a description and an h1 inside main.
  *
  * There is deliberately no robots noindex. With it, Search Console filed every
  * stub under "Excluded by noindex" and treated it as a dead page rather than a
@@ -60,16 +71,25 @@ function stub(lang, to) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Moved</title>
+<meta name="description" content="This page has moved to ${target}.">
 <link rel="canonical" href="${target}">
 <meta http-equiv="refresh" content="0; url=${to}">
 </head>
 <body>
+<main>
+<h1>Page moved</h1>
 <p>This page has moved to <a href="${to}">${target}</a>.</p>
-<script>location.replace(${JSON.stringify(to)});</script>
+</main>
 </body>
 </html>
 `;
+}
+
+/** _redirects lines sending every form of `from` to `to` with a 301. */
+function redirectLines(from, to) {
+  return [from.replace(/\/$/, ""), from, `${from}index.html`].map((path) => `${path} ${to} 301`);
 }
 
 if (!existsSync(publicDir)) {
@@ -101,6 +121,7 @@ const moved = [
 ];
 
 let written = 0;
+const redirects = [];
 const clobbered = [];
 
 for (const { locale, from, to } of moved) {
@@ -126,6 +147,7 @@ for (const { locale, from, to } of moved) {
 
   mkdirSync(dir, { recursive: true });
   writeFileSync(file, stub(LOCALE_LANG[locale], to));
+  redirects.push(...redirectLines(from, to));
   written += 1;
 }
 
@@ -134,6 +156,11 @@ if (clobbered.length > 0) {
     `redirect stubs would overwrite real pages:\n  - ${clobbered.join("\n  - ")}`
   );
 }
+
+// Assets the site no longer ships, requested by browsers at fixed root paths:
+// the images live on cloudcdn.pro.
+redirects.push("/favicon.ico https://cloudcdn.pro/pacs008/v1/favicon.ico 301");
+writeFileSync(join(publicDir, "_redirects"), `${redirects.join("\n")}\n`);
 
 const retired = movedPaths(LOCALES).length;
 console.log(

@@ -46,6 +46,27 @@ describe("Localised URLs: the migration", () => {
   });
 });
 
+describe("Localised URLs: host redirects", () => {
+  // Workers static assets answer these before any file is looked up, so a
+  // moved URL is a real 301 rather than a stub page.
+  const lines = new Set(readFileSync(resolve(DIST, "_redirects"), "utf-8").trim().split("\n"));
+
+  it("sends every form of every retired URL to its translated page with a 301", () => {
+    const missing = moved.flatMap(({ locale, route }) => {
+      const target = `/${localePath(locale, route)}/`;
+      const from = `/${locale}/${route}`;
+      return [from, `${from}/`, `${from}/index.html`]
+        .map((path) => `${path} ${target} 301`)
+        .filter((line) => !lines.has(line));
+    });
+    expect(missing, `missing redirects: ${missing.slice(0, 6).join(", ")}`).toEqual([]);
+  });
+
+  it("stays inside the host's limit of 2,000 static redirects", () => {
+    expect(lines.size).toBeLessThanOrEqual(2000);
+  });
+});
+
 describe("Localised URLs: redirect stubs", () => {
   // Sample rather than parse 261 files: the stubs are generated from one
   // template, so a defect in one is a defect in all.

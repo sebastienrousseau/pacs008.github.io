@@ -4,7 +4,7 @@ description: "面向金融机构间客户信贷转账工作流的生成、校验
 lang: "zh-CN"
 author: "Sebastien Rousseau"
 lastUpdated: true
-image: "/logo.webp"
+image: "https://cloudcdn.pro/pacs008/v1/icons/512x512.webp"
 imageAlt: "pacs008"
 canonical: "/zh/"
 robots: "index, follow"

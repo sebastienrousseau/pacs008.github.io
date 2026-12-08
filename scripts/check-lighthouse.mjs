@@ -46,7 +46,7 @@ const THRESHOLDS = {
 const SAMPLE = [
   { path: "/", why: "home — templates/index.html" },
   { path: "/about/", why: "content page — _layouts/page.html" },
-  { path: "/live/", why: "workbench — _layouts/try.html, all interactive markup" },
+  { path: "/live/", why: "workbench — data/workbench.html in the app layout, all interactive markup" },
   { path: "/fr/essayer/", why: "translated workbench at a translated slug" },
   { path: "/ar/", why: "RTL locale" },
   { path: "/ja/about/", why: "CJK locale" },

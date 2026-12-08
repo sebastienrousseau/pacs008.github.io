@@ -4,7 +4,7 @@ description: "The open-source ISO 20022 validator with scheme-aware rules for CB
 lang: en-GB
 author: "Sebastien Rousseau"
 lastUpdated: true
-image: "/logo.webp"
+image: "https://cloudcdn.pro/pacs008/v1/icons/512x512.webp"
 imageAlt: "pacs008"
 canonical: "/"
 robots: "index, follow"

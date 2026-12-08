@@ -4,7 +4,7 @@ description: "금융기관 간 고객 신용 이체 워크플로를 위한 생�
 lang: "ko-KR"
 author: "Sebastien Rousseau"
 lastUpdated: true
-image: "/logo.webp"
+image: "https://cloudcdn.pro/pacs008/v1/icons/512x512.webp"
 imageAlt: "pacs008"
 canonical: "/ko/"
 robots: "index, follow"

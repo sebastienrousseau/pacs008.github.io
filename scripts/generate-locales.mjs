@@ -14171,7 +14171,7 @@ function yamlSafe(value) {
 }
 
 function pageTemplate({ title, description, lang, body, extraFrontmatter }) {
-  let fm = `---\ntitle: ${yamlSafe(title)}\ndescription: ${yamlSafe(description)}\nlang: ${lang}\nlayout: page\ndate: "2026-07-27"\nname: pacs008\nshort_name: pacs008\nstart_url: /\ndisplay: standalone\nbackground_color: "#ffffff"\ntheme_color: "#084a53"\nlastUpdated: true\nimage: /logo.webp`;
+  let fm = `---\ntitle: ${yamlSafe(title)}\ndescription: ${yamlSafe(description)}\nlang: ${lang}\nlayout: page\ndate: "2026-07-27"\nname: pacs008\nshort_name: pacs008\nstart_url: /\ndisplay: standalone\nbackground_color: "#ffffff"\ntheme_color: "#084a53"\nlastUpdated: true\nimage: https://cloudcdn.pro/pacs008/v1/icons/512x512.webp`;
   if (extraFrontmatter) fm += `\n${extraFrontmatter}`;
   fm += `\n---\n\n${body}\n`;
   return fm;
@@ -15110,7 +15110,7 @@ description: ${JSON.stringify(clampDescription(locale.tagline))}
 lang: ${JSON.stringify(locale.lang)}
 author: "Sebastien Rousseau"
 lastUpdated: true
-image: "/logo.webp"
+image: "https://cloudcdn.pro/pacs008/v1/icons/512x512.webp"
 imageAlt: "pacs008"
 canonical: ${JSON.stringify(locale.key === "en" ? "/" : `/${locale.key}/`)}
 robots: ${JSON.stringify(isCanonicalEnglishHome ? "noindex, follow" : "index, follow")}
@@ -37257,7 +37257,7 @@ description: ${JSON.stringify(clampDescription(locales[0].tagline))}
 lang: en-GB
 author: "Sebastien Rousseau"
 lastUpdated: true
-image: "/logo.webp"
+image: "https://cloudcdn.pro/pacs008/v1/icons/512x512.webp"
 imageAlt: "pacs008"
 canonical: "/"
 robots: "index, follow"

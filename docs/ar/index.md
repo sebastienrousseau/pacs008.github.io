@@ -4,7 +4,7 @@ description: "التوليد والتحقق وتنسيق واجهات البرم
 lang: "ar-SA"
 author: "Sebastien Rousseau"
 lastUpdated: true
-image: "/logo.webp"
+image: "https://cloudcdn.pro/pacs008/v1/icons/512x512.webp"
 imageAlt: "pacs008"
 canonical: "/ar/"
 robots: "index, follow"

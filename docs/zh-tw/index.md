@@ -4,7 +4,7 @@ description: "面向金融機構間客戶信貸轉帳工作流程的產生、驗
 lang: "zh-TW"
 author: "Sebastien Rousseau"
 lastUpdated: true
-image: "/logo.webp"
+image: "https://cloudcdn.pro/pacs008/v1/icons/512x512.webp"
 imageAlt: "pacs008"
 canonical: "/zh-tw/"
 robots: "index, follow"

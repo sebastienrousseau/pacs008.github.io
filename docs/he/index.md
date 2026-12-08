@@ -4,7 +4,7 @@ description: "יצירה, אימות, תיאום API ותמיכת ציות לת�
 lang: "he-IL"
 author: "Sebastien Rousseau"
 lastUpdated: true
-image: "/logo.webp"
+image: "https://cloudcdn.pro/pacs008/v1/icons/512x512.webp"
 imageAlt: "pacs008"
 canonical: "/he/"
 robots: "index, follow"

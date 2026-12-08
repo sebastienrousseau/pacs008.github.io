@@ -5,7 +5,7 @@ describe("Navigation structure", () => {
   const html = readPage(".");
 
   it("should render the primary nav header", () => {
-    expect(html).toMatch(/<header\b[^>]*\sclass=["']?ap-nav\b/);
+    expect(html).toMatch(/<header\b[^>]*\sclass=["']?[^"'>]*\bap-nav\b/);
   });
 
   it("primary nav should have an accessible name", () => {

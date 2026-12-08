@@ -1,75 +1,90 @@
+/**
+ * Give every page the front matter the theme layouts read.
+ *
+ * The layouts in _layouts/ are the Settlement theme from ssg-themes.github.io,
+ * kept byte-identical to it, so they carry no brand string: the site name,
+ * logo, links, menus, footer and labels all come from front matter. This
+ * writes them into the build copy of the content (docs_build/, which
+ * config.toml names as content_dir) from data/site-chrome.json, and leaves
+ * docs/ untouched.
+ *
+ * Per page it also sets `language` from the page's own `lang` (the theme's
+ * <html lang> and JSON-LD inLanguage) and `lang_code` for the language menu.
+ * A key the page already declares is never overwritten, so a page can
+ * override any chrome value, including `page_scripts`.
+ */
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
 
-const targetArg = process.argv[2] || "docs";
-const docsDir = path.resolve(targetArg);
+const CHROME = JSON.parse(
+  fs.readFileSync(new URL("../data/site-chrome.json", import.meta.url), "utf8")
+);
 
-function patchFile(filePath) {
-  const content = fs.readFileSync(filePath, "utf8");
-  if (!content.startsWith("---")) return;
+/** Front matter block at the very start of a file: `---\n...\n---\n`. */
+const FRONT = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/;
 
-  const parts = content.split("---");
-  if (parts.length < 3) return;
+/** A YAML double-quoted scalar. JSON string syntax is valid YAML. */
+function scalar(value) {
+  return JSON.stringify(String(value));
+}
 
-  let frontmatter = parts[1];
-  const body = parts.slice(2).join("---");
+/** True when the front matter already declares `key` at the top level. */
+function declares(front, key) {
+  return new RegExp(`^${key}\\s*:`, "m").test(front);
+}
 
-  const isHome = filePath === path.join(docsDir, "index.md");
-  const layout = isHome ? "index" : "page";
+/** The page's `lang` value, unquoted, or "" when it has none. */
+function langOf(front) {
+  const m = front.match(/^lang:\s*["']?([^"'\r\n]+?)["']?\s*$/m);
+  return m ? m[1].trim() : "";
+}
 
+/** Every theme field for a page with this front matter. */
+export function chromeFields(front) {
+  const lang = langOf(front) || "en-GB";
   const fields = {
-    layout: layout,
-    language: "en",
-    date: '"2026-07-27"',
-    news_publication_date: '"2026-07-27"',
-    item_pub_date: '"2026-07-27"',
-    last_build_date: '"2026-07-27"',
-    name: "pacs008",
-    short_name: "pacs008",
-    start_url: "/",
-    display: "standalone",
-    background_color: '"#ffffff"',
-    theme_color: '"#084a53"'
+    language: lang,
+    lang_code: lang.split("-")[0].toUpperCase(),
   };
-
-  // Replace or append fields
-  for (const [key, value] of Object.entries(fields)) {
-    const reg = new RegExp(`^${key}:.*$`, "m");
-    if (reg.test(frontmatter)) {
-      frontmatter = frontmatter.replace(reg, `${key}: ${value}`);
-    } else {
-      frontmatter += `\n${key}: ${value}`;
-    }
+  for (const [key, value] of Object.entries(CHROME)) {
+    if (!key.startsWith("_")) fields[key] = value;
   }
+  return fields;
+}
 
-  // Ensure title is present and non-empty
-  const titleMatch = frontmatter.match(/^title:\s*(.*)$/m);
-  if (!titleMatch || !titleMatch[1].trim()) {
-    const h1Match = body.match(/^#\s+(.*)$/m);
-    const fallbackTitle = h1Match ? h1Match[1].trim() : "pacs008";
-    if (titleMatch) {
-      frontmatter = frontmatter.replace(/^title:.*$/m, `title: "${fallbackTitle}"`);
-    } else {
-      frontmatter += `\ntitle: "${fallbackTitle}"`;
-    }
-  }
-
-  const newContent = `---${frontmatter}\n---${body}`;
-  fs.writeFileSync(filePath, newContent, "utf8");
+/** The file with every missing theme field appended to its front matter. */
+export function patchContent(content) {
+  const m = content.match(FRONT);
+  if (!m) return content;
+  const front = m[1];
+  const additions = Object.entries(chromeFields(front))
+    .filter(([key]) => !declares(front, key))
+    .map(([key, value]) => `${key}: ${scalar(value)}`);
+  if (additions.length === 0) return content;
+  return `---\n${front}\n${additions.join("\n")}\n---\n${content.slice(m[0].length)}`;
 }
 
 function processDir(dir) {
+  let count = 0;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (entry.name !== ".vitepress" && entry.name !== "public") {
-        processDir(fullPath);
-      }
+      count += processDir(fullPath);
     } else if (entry.name.endsWith(".md")) {
-      patchFile(fullPath);
+      const raw = fs.readFileSync(fullPath, "utf8");
+      const patched = patchContent(raw);
+      if (patched !== raw) {
+        fs.writeFileSync(fullPath, patched, "utf8");
+        count += 1;
+      }
     }
   }
+  return count;
 }
 
-processDir(docsDir);
-console.log(`Patched all docs in ${targetArg} with complete ssg frontmatter.`);
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const target = process.argv[2] || "docs_build";
+  const count = processDir(path.resolve(target));
+  console.log(`Theme front matter written to ${count} pages in ${target}.`);
+}

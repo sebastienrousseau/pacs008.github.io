@@ -192,7 +192,7 @@ const LOCALES_ALL = [
 // fine, so only a parity check catches them.
 const live = validateLiveCopy(
   LOCALES_ALL,
-  readFileSync(join(process.cwd(), "_layouts", "try.html"), "utf8")
+  readFileSync(join(process.cwd(), "data", "workbench.html"), "utf8")
 );
 
 console.log(
