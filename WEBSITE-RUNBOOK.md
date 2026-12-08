@@ -4,7 +4,8 @@ Domain: pacs008.com · Repository: sebastienrousseau/pacs008.github.io · Worker
 Last verified: 2026-12-08
 
 This file is part 2 of `WEBSITE-STANDARD.md` with the placeholders filled.
-`build.sh` removes it from the content tree, so it is never published.
+It sits at the repository root rather than in `docs/`, because `docs/` is
+this site's content directory and ssg would publish it as a page.
 
 ## 1. Hosting and deploy
 - [x] wrangler config: preview and env.production, route pacs008.com/*

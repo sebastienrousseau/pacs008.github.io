@@ -43,7 +43,6 @@ cp -R docs/* docs_build/
 # Strip non-content files or subdirectories from content directory
 rm -rf docs_build/public
 find docs_build -name 'README.md' -delete
-rm -f docs_build/WEBSITE-RUNBOOK.md
 
 # Patch ssg frontmatter on docs_build
 node scripts/patch-ssg-frontmatter.mjs docs_build
