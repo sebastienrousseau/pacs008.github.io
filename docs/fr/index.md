@@ -4,7 +4,7 @@ description: "Génération, validation, orchestration d'API et conformité pour 
 lang: "fr-FR"
 author: "Sebastien Rousseau"
 lastUpdated: true
-image: "/logo.webp"
+image: "https://cloudcdn.pro/pacs008/v1/icons/512x512.webp"
 imageAlt: "pacs008"
 canonical: "/fr/"
 robots: "index, follow"

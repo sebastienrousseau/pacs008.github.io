@@ -11,7 +11,7 @@ display: standalone
 background_color: "#ffffff"
 theme_color: "#084a53"
 lastUpdated: true
-image: /logo.webp
+image: https://cloudcdn.pro/pacs008/v1/icons/512x512.webp
 faq:
   - question: "Is pacs.010 common in retail payment products?"
     answer: "Usually no. It fits bank-to-bank direct-debit scenarios better than standard retail products."

@@ -9,9 +9,9 @@
 
     {{primary}}
     {{opengraph}}
-    <meta property="og:image" content="https://pacs008.com/og/pacs008-card.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content="https://cloudcdn.pro/pacs008/v1/github/github-pacs008.png" />
+    <meta property="og:image:width" content="3600" />
+    <meta property="og:image:height" content="1600" />
     <meta property="og:image:alt" content="{{banner_alt}}" />
     <meta name="accessibility" content="ARIA, fullKeyboardControl, noFlashingHazard" />
     {{apple}}
@@ -31,13 +31,12 @@
          when fetching a favicon declared on a page. Verified in Chrome against
          the live site before switching.
 
-         /favicon.ico stays in place as the same-origin fallback. Browsers request
-         that root path regardless of declarations, and its bytes are identical to
-         the CDN asset, so if the CDN blocks again the icon degrades to the same
-         image rather than disappearing. `npm run check:cdn-icon` verifies the CDN
+         /favicon.ico, which browsers request regardless of declarations, is a
+         301 to the same CDN asset (public/_redirects): every image on the site
+         is served from cloudcdn.pro. `npm run check:cdn-icon` verifies the CDN
          path is still reachable with a cross-site Referer.
 
-         apple-touch-icon is local because the CDN has none, and is derived from
+         apple-touch-icon is local because the CDN has no opaque one, derived from
          frame [3] of the same .ico with alpha removed, because iOS composites it
          onto the home screen and ignores transparency. Safari does not accept SVG
          here, which is why nothing appeared on iOS. -->
@@ -350,7 +349,7 @@
       <input class="ap-toggle" id="ap-menu-toggle" type="checkbox" aria-label="Toggle navigation" />
       <div class="wrap ap-nav-wrap">
         <a class="ap-brand" href="/" aria-label="pacs008 home">
-          <img src="/logo.webp" alt="pacs008" width="26" height="26" />
+          <img src="https://cloudcdn.pro/pacs008/v1/icons/192x192.webp" alt="pacs008" width="26" height="26" />
           <span>pacs008</span>
         </a>
         <nav aria-label="Primary navigation" id="ap-primary-nav">

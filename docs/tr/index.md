@@ -4,7 +4,7 @@ description: "Finansal kuruluşlar arasındaki müşteri kredi transferi iş ak�
 lang: "tr-TR"
 author: "Sebastien Rousseau"
 lastUpdated: true
-image: "/logo.webp"
+image: "https://cloudcdn.pro/pacs008/v1/icons/512x512.webp"
 imageAlt: "pacs008"
 canonical: "/tr/"
 robots: "index, follow"

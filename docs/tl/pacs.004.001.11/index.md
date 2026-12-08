@@ -11,7 +11,7 @@ display: standalone
 background_color: "#ffffff"
 theme_color: "#084a53"
 lastUpdated: true
-image: /logo.webp
+image: https://cloudcdn.pro/pacs008/v1/icons/512x512.webp
 faq:
   - question: "What is the difference between pacs.004 and pacs.007?"
     answer: "pacs.004 returns settled funds from the receiving side, while pacs.007 requests reversal from the original instructing side."

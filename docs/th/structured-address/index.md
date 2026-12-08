@@ -11,7 +11,7 @@ display: standalone
 background_color: "#ffffff"
 theme_color: "#084a53"
 lastUpdated: true
-image: /logo.webp
+image: https://cloudcdn.pro/pacs008/v1/icons/512x512.webp
 howtoName: "How to prepare for the November 2026 structured postal address deadline"
 howtoDescription: "Steps to audit, map, validate, and test postal address data before the SWIFT CBPR+ November 2026 deadline."
 howto:

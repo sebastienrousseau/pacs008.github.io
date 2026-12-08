@@ -11,7 +11,7 @@ display: standalone
 background_color: "#ffffff"
 theme_color: "#084a53"
 lastUpdated: true
-image: /logo.webp
+image: https://cloudcdn.pro/pacs008/v1/icons/512x512.webp
 faq:
   - question: "Is pacs.002 a payment message?"
     answer: "No. It reports status for an earlier instruction rather than moving value itself."

@@ -4,7 +4,7 @@ description: "Geração, validação, orquestração de API e suporte de conform
 lang: "pt-BR"
 author: "Sebastien Rousseau"
 lastUpdated: true
-image: "/logo.webp"
+image: "https://cloudcdn.pro/pacs008/v1/icons/512x512.webp"
 imageAlt: "pacs008"
 canonical: "/pt/"
 robots: "index, follow"

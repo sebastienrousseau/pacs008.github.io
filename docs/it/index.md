@@ -4,7 +4,7 @@ description: "Generazione, validazione, orchestrazione API e conformità per i f
 lang: "it-IT"
 author: "Sebastien Rousseau"
 lastUpdated: true
-image: "/logo.webp"
+image: "https://cloudcdn.pro/pacs008/v1/icons/512x512.webp"
 imageAlt: "pacs008"
 canonical: "/it/"
 robots: "index, follow"

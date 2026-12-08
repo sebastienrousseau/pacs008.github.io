@@ -189,16 +189,13 @@ describe("Styling: favicon", () => {
    * Referer saw 200.
    *
    * This suite is offline and cannot prove the CDN is still reachable; that is
-   * `npm run check:cdn-icon`. What it can prove is that the fallback which makes
-   * a future re-block a degradation rather than an outage is still in place.
+   * `npm run check:cdn-icon`. Every image is served from cloudcdn.pro, so the
+   * root path browsers request anyway is a 301 to the CDN asset, not a copy.
    */
-  it("keeps the same-origin fallback that survives a CDN re-block", () => {
-    const file = resolve(DIST, "favicon.ico");
-    expect(existsSync(file), "/favicon.ico fallback is missing").toBe(true);
-    const raw = readFileSync(file);
-    expect(raw.length).toBe(meta.fallback_bytes ?? raw.length);
-    // Identical to the declared CDN asset, so a fallback shows the same image.
-    expect(createHash("sha256").update(raw).digest("hex")).toBe(meta.fallback_sha256);
+  it("sends the root /favicon.ico to the CDN asset", () => {
+    expect(existsSync(resolve(DIST, "favicon.ico")), "/favicon.ico is a same-origin copy").toBe(false);
+    const redirects = readFileSync(resolve(DIST, "_redirects"), "utf-8");
+    expect(redirects).toContain(`/favicon.ico ${meta.canonical} 301`);
   });
 
   it("records how to restore the CDN path if it is blocked again", () => {
@@ -206,8 +203,9 @@ describe("Styling: favicon", () => {
     expect(meta.cdn_hotlink_block.verify).toBe("npm run check:cdn-icon");
   });
 
-  // Safari needs a PNG here, and the CDN has none — this is the asset whose
-  // absence caused the original report.
+  // Safari needs an opaque PNG here, and the CDN has none: its 180x180 icon
+  // keeps a transparent background. This asset's absence caused the original
+  // report.
   it("ships an apple-touch-icon PNG, which the CDN does not provide", () => {
     expect(existsSync(resolve(DIST, "apple-touch-icon.png"))).toBe(true);
     const raw = readFileSync(resolve(DIST, "apple-touch-icon.png"));
@@ -219,9 +217,6 @@ describe("Styling: favicon", () => {
     }
   });
 
-  // Browsers request this path regardless of declarations. The mirror must stay
-  // byte-identical to the canonical asset, or the root request and the declared
-  // icon would show different images.
   // No SVG icon anywhere: that is what Safari could not render.
   it("never declares an SVG as an icon", () => {
     for (const route of [".", "about", "live"]) {
@@ -302,29 +297,26 @@ describe("Responsive: mobile navigation", () => {
 });
 
 describe("Styling: brand logo", () => {
-  const logo = resolve(DIST, "logo.webp");
+  const CDN_ICON = /^https:\/\/cloudcdn\.pro\/pacs008\/v1\/icons\/(192x192|512x512)\.webp$/;
 
   /**
    * Regression: /logo.webp was a different, older mark — a teal sunburst rather
-   * than the current waves-and-sun logo. It is used by the homepage nav, the
-   * workbench nav and the PWA manifest icon, so three surfaces showed the wrong
-   * brand while content pages showed the right one.
+   * than the current waves-and-sun logo — used by the homepage nav, the
+   * workbench nav and the PWA manifest icon. Those surfaces now load the CDN's
+   * icon renditions of the current mark, so no local copy can go stale.
    */
-  it("ships at the size the PWA manifest declares", () => {
-    expect(existsSync(logo)).toBe(true);
+  it("declares CDN icons, at their sizes, in the PWA manifest", () => {
+    expect(existsSync(resolve(DIST, "logo.webp")), "a local logo.webp ships again").toBe(false);
     const manifest = JSON.parse(readFileSync(resolve(DIST, "manifest.json"), "utf-8"));
-    const icon = (manifest.icons ?? []).find((i: any) => i.src.includes("logo.webp"));
-    expect(icon, "manifest does not reference logo.webp").toBeTruthy();
-    expect(icon.sizes).toBe("512x512");
+    const icons = manifest.icons ?? [];
+    expect(icons.map((i: any) => i.sizes).sort()).toEqual(["192x192", "512x512"]);
+    for (const icon of icons) {
+      expect(icon.src).toMatch(CDN_ICON);
+      expect(icon.src).toContain(icon.sizes);
+    }
   });
 
-  it("is the current brand, not the superseded mark", () => {
-    // The old file was 66,712 bytes of teal-sunburst artwork. The current mark,
-    // rendered from the same source as the favicon, is far smaller. A byte-size
-    // assertion is crude but it is the one check that fails if the old asset
-    // returns, without adding an image-diff dependency.
-    const bytes = readFileSync(logo).length;
-    expect(bytes).toBeLessThan(30_000);
-    expect(bytes).toBeGreaterThan(2_000);
+  it("loads the workbench nav logo from the CDN", () => {
+    expect(readPage("live")).toMatch(/<img[^>]*src="?https:\/\/cloudcdn\.pro\/pacs008\/v1\/icons\/192x192\.webp/);
   });
 });

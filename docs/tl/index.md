@@ -4,7 +4,7 @@ description: "Bumuo, mag-validate, at maghatid ng mga ISO 20022 pacs.008 na mens
 lang: "tl-PH"
 author: "Sebastien Rousseau"
 lastUpdated: true
-image: "/logo.webp"
+image: "https://cloudcdn.pro/pacs008/v1/icons/512x512.webp"
 imageAlt: "pacs008"
 canonical: "/tl/"
 robots: "index, follow"
