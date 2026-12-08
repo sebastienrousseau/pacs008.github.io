@@ -395,19 +395,26 @@ const REVIEW_DATE = JSON.parse(
   fs.readFileSync(path.resolve("data", "product-manifest.json"), "utf8")
 ).governance.verification_date;
 
-const REVIEW_DATE_PRETTY = new Date(`${REVIEW_DATE}T00:00:00Z`).toLocaleDateString(
-  "en-GB",
-  { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }
-);
+/** The review date written in the page's own language ("8 July 2026", "8. Juli 2026"). */
+function reviewDateFor(lang) {
+  const date = new Date(`${REVIEW_DATE}T00:00:00Z`);
+  const options = { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" };
+  try {
+    return date.toLocaleDateString(lang || "en-GB", options);
+  } catch {
+    return date.toLocaleDateString("en-GB", options);
+  }
+}
 
 function fillReviewDate(html) {
   // Deliberately the governance review date, not the build date. Stamping
   // "last reviewed" with the time of the last rebuild would assert a review
   // that never happened.
+  const lang = html.match(/<html\b[^>]*\blang=["']?([\w-]+)/i)?.[1];
   return html
     .replace(
       /<time datetime=["']["']><\/time>/gi,
-      `<time datetime="${REVIEW_DATE}">${REVIEW_DATE_PRETTY}</time>`
+      `<time datetime="${REVIEW_DATE}">${reviewDateFor(lang)}</time>`
     )
     .replace(
       /(<meta[^>]*itemprop=["']?date(?:Modified|Published)["']?[^>]*content=)["']["']/gi,
@@ -520,8 +527,9 @@ function repairHtml(content, filePath) {
   // Publish hreflang alternates for pages that exist in more than one locale
   head = injectHreflang(head, filePath);
 
-  // 2. Unescape entity-escaped HTML elements across <body>
-  body = unescapeHtmlString(body);
+  // 2. The body is not unescaped. The theme layouts emit the page with
+  // {{!content}}, so it arrives as HTML; unescaping it again turned the
+  // escaped `&lt;` of every XML code sample into a live `<`.
 
   // 3. Point navigation at translated pages on locale routes
   body = localiseLinks(body, filePath);

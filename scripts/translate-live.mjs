@@ -4,7 +4,8 @@
  * /live/ is the site's main call to action and was English-only, so a French
  * reader following "Voir en direct" landed on an English page. Unlike the rest
  * of the site it has no Markdown source to translate: the whole page is
- * _layouts/try.html, and ssg has no per-locale template.
+ * data/workbench.html (the body of every workbench page), and ssg has no
+ * per-locale template.
  *
  * So each translatable unit carries a `data-i18n` key and this module replaces
  * that element's contents after the build. Marking the *element* rather than

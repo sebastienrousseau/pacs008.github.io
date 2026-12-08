@@ -41,7 +41,7 @@ this site's content directory and ssg would publish it as a page.
 - [ ] Redirect 3: /index.html to directory. Pending: owner zone script
 - [ ] Redirect 4: trailing slash. Pending: owner zone script
 - [ ] Security headers rule, CSP covering every third-party host. Pending: owner zone script
-  (the pages carry a meta CSP: img-src cloudcdn.pro, form-action formspree.io)
+  (the pages carry a meta CSP: img-src cloudcdn.pro, form-action self; no forms post to a third party)
 - [ ] Cache rule for fingerprinted assets. Pending: owner zone script
 - [ ] WAF managed rules and the scanner/method block rule. Pending: owner zone script
 - [ ] Rate limit, log read after one week. Pending: owner zone script

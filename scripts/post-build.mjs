@@ -82,6 +82,8 @@ function publishNotFound() {
   const fixed = html
     .replace(ROBOTS_META, NOINDEX)
     .replace(/<link rel="?canonical"? href="?[^"> ]*"?>/g, "")
+    // It is served at whatever path was missed, so it has no URL of its own.
+    .replace(/<meta property="?og:url"? content="?[^"> ]*"?\s*\/?>/g, "")
     .replaceAll('href="/404/"', 'href="/"');
   writeFileSync(target, fixed);
 }

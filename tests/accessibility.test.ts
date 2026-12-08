@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { readPage, readLocalePage, readStaticJs, LOCALES } from "./helpers";
+import { readPage, readLocalePage, readLayout, LOCALES } from "./helpers";
 
 describe("Accessibility: landmark structure", () => {
   // ssg minifies the homepage (dropping attribute quotes) but leaves interior
@@ -16,8 +16,8 @@ describe("Accessibility: landmark structure", () => {
 
   it("pages should have header and footer landmarks", () => {
     const html = readPage("about");
-    expect(html).toMatch(/<header class="?ap-nav"?/);
-    expect(html).toMatch(/<footer class="?footer"?/);
+    expect(html).toMatch(/<header class="[^"]*\bap-nav\b/);
+    expect(html).toMatch(/<footer class="[^"]*\bfooter\b/);
   });
 
   it("every nav element should have an accessible name", () => {
@@ -64,16 +64,16 @@ describe("Accessibility: document language", () => {
 });
 
 describe("Accessibility: copy buttons", () => {
-  // Copy buttons are injected at runtime by static/js/pacs008-copy.js, so the
+  // Copy buttons are injected at runtime by the theme's main.js, so the
   // static HTML contains none. Assert the contract at the source instead.
-  const js = readStaticJs("pacs008-copy.js");
+  const js = readLayout("main.js");
 
   it("injected copy buttons should be type=button", () => {
-    expect(js).toMatch(/\.type\s*=\s*"button"/);
+    expect(js).toMatch(/\.type\s*=\s*["']button["']/);
   });
 
   it("injected copy buttons should carry an aria-label", () => {
-    expect(js).toMatch(/setAttribute\(\s*"aria-label"/);
+    expect(js).toMatch(/setAttribute\(\s*["']aria-label["']/);
   });
 });
 

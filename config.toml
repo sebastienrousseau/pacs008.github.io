@@ -5,7 +5,7 @@ site_url = "https://pacs008.com"
 base_url = "https://pacs008.com"
 author = "Sebastien Rousseau"
 language = "en"
-content_dir = "docs"
+content_dir = "docs_build"
 output_dir = "public"
 template_dir = "_layouts"
 

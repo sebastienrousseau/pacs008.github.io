@@ -4,10 +4,14 @@
  * The workbench is the site's main call to action and was English-only, so a
  * reader who followed "Voir en direct" from a French page landed in English.
  *
- * The page's substance is _layouts/try.html, not Markdown — this generator only
- * writes the front matter and the short security note beneath it. The layout's
- * prose is translated after the build by scripts/translate-live.mjs, because ssg
- * has no per-locale template.
+ * The page's substance is data/workbench.html, written as the body of each page
+ * under the theme's "app" layout, with the workbench scripts named in
+ * `page_scripts`. Its prose is translated after the build by
+ * scripts/translate-live.mjs, because ssg has no per-locale template.
+ *
+ * The short security note (lw_sec_*) is no longer written: the workbench layout
+ * never rendered a Markdown body, so the page keeps exactly the content it
+ * shipped.
  *
  * /try/ used to exist alongside /live/ with byte-identical content and a
  * canonical pointing at itself: duplicate content splitting its own signals.
@@ -41,6 +45,26 @@ function copyFor(locale) {
   return { ...COPY.en, ...(COPY[locale] || {}) };
 }
 
+/**
+ * The workbench body: one Markdown HTML block. Comments are dropped and blank
+ * lines removed, since a blank line would end the block and hand the rest to
+ * the Markdown parser.
+ */
+const WORKBENCH = readFileSync(join(process.cwd(), "data", "workbench.html"), "utf8")
+  .replace(/<!--[\s\S]*?-->/g, "")
+  .split("\n")
+  .filter((line) => line.trim() !== "")
+  .join("\n");
+
+/** The workbench's own scripts, after the theme's. */
+const SCRIPTS = [
+  '<script src="/js/pacs008-tools.js"></script>',
+  '<script type="module" src="/js/try-page.js"></script>',
+  '<script src="/js/address-readiness.js"></script>',
+  '<script src="/js/xml-ingest.js"></script>',
+  '<script src="/js/xsd-client.js"></script>',
+].join("");
+
 /** YAML double-quoted scalar. */
 function q(s) {
   return JSON.stringify(String(s));
@@ -62,7 +86,7 @@ for (const locale of ["en", ...LOCALES]) {
 title: ${q(c.lw_page_title)}
 description: ${q(c.lw_page_desc)}
 lang: ${LOCALE_LANG[locale]}
-layout: try
+layout: app
 date: "2026-07-29"
 name: pacs008
 short_name: pacs008
@@ -73,12 +97,10 @@ theme_color: "#084a53"
 lastUpdated: true
 image: https://cloudcdn.pro/pacs008/v1/icons/512x512.webp
 canonical: ${q(pathFor(locale, "live"))}
+page_scripts: ${q(SCRIPTS)}
 ---
 
-## ${c.lw_sec_h}
-
-- ${c.lw_sec1}
-- ${c.lw_sec2}
+${WORKBENCH}
 `
   );
   written += 1;

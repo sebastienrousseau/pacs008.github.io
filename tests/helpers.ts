@@ -70,11 +70,23 @@ export function readLocalePage(locale: string, route: string): string {
  * not stable across builds and must never be hardcoded in assertions.
  */
 export function allCss(): string {
-  const dir = resolve(DIST, "_csp");
-  return readdirSync(dir)
-    .filter((f) => f.endsWith(".css"))
-    .map((f) => readFileSync(resolve(dir, f), "utf-8"))
+  // The site's own stylesheets: the theme's, fingerprinted at the site root
+  // (styles.<hash>.css), and ssg's extracted inline styles under _csp/. Not
+  // the Skeletonic core or ssg's generated highlight.css, which are
+  // third-party and asserted separately.
+  const vendor = /^(skeletonic\.min|highlight)\./;
+  return [DIST, resolve(DIST, "_csp")]
+    .flatMap((dir) =>
+      readdirSync(dir)
+        .filter((f) => f.endsWith(".css") && !vendor.test(f))
+        .map((f) => readFileSync(resolve(dir, f), "utf-8"))
+    )
     .join("\n");
+}
+
+/** Read a file from the theme layouts in _layouts/. */
+export function readLayout(name: string): string {
+  return readFileSync(resolve(__dirname, "../_layouts", name), "utf-8");
 }
 
 /** Read a client-side script from the static/ source tree. */

@@ -549,7 +549,7 @@ describe("Content truth: footer translation", () => {
     "Validated files, local processing, zero payload storage.";
 
   function footerOf(html: string): string {
-    return html.match(/<footer[^>]*class="?footer"?[\s\S]*?<\/footer>/i)?.[0] ?? "";
+    return html.match(/<footer[^>]*class="[^"]*\bfooter\b[^"]*"[\s\S]*?<\/footer>/i)?.[0] ?? "";
   }
 
   // Regression: the footer was not in translateChrome's region list, so every
@@ -810,22 +810,33 @@ describe("Content truth: shipped assets", () => {
    * ssg up to 0.0.48 coloured tokens with inline styles, rewritten to the
    * palette classes above. Later releases emit syntect scope classes instead
    * (`<span class="comment line python">`) and ship no CSS for them, so code
-   * rendered in one colour. The layouts colour those classes; this pins that
-   * the markup still uses them and that every colour comes from the palette.
+   * rendered in one colour. The theme colours those classes on the dark code
+   * window; this pins that the markup still uses them and that every token
+   * colour clears WCAG AAA (7:1) on both code backgrounds.
    */
-  it("colours the highlighter's scope classes from the palette", () => {
-    const palette = JSON.parse(
-      readFileSync(resolve(__dirname, "../data/highlight-classes.json"), "utf-8")
-    ).palette;
-    const allowed = new Set(
-      Object.keys(palette).map((decl) => decl.match(/#[0-9a-f]{6}/i)![0].toLowerCase())
-    );
-    const rules = [...allCss().matchAll(/pre\.highlight \.[^{}]*\{([^}]*)\}/g)];
+  it("colours the highlighter's scope classes at AAA contrast", () => {
+    const lin = (c: number) => {
+      const v = c / 255;
+      return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    };
+    const lum = (hex: string) => {
+      const h = hex.replace("#", "");
+      const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    };
+    const ratio = (a: string, b: string) => {
+      const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+      return (x + 0.05) / (y + 0.05);
+    };
+    const css = allCss();
+    const grounds = [...css.matchAll(/--code-bg:\s*(#[0-9a-f]{6})/gi)].map((m) => m[1]);
+    expect(grounds.length, "no --code-bg token").toBeGreaterThan(0);
+    const rules = [...css.matchAll(/pre\.highlight \.[^{}]*\{([^}]*)\}/g)];
     expect(rules.length, "no CSS rule colours a highlighter scope class").toBeGreaterThan(0);
-    const foreign = rules
-      .flatMap((rule) => rule[1].match(/#[0-9a-f]{3,8}\b/gi) ?? [])
-      .filter((colour) => !allowed.has(colour.toLowerCase()));
-    expect(foreign, "token colours outside the palette").toEqual([]);
+    const weak = rules
+      .flatMap((rule) => rule[1].match(/#[0-9a-f]{6}\b/gi) ?? [])
+      .flatMap((colour) => grounds.filter((g) => ratio(colour, g) < 7).map((g) => `${colour} on ${g}`));
+    expect(weak, "token colours below 7:1").toEqual([]);
     expect(readPage("."), "code blocks no longer carry scope classes").toMatch(
       /<pre class="highlight[^"]*"><code[^>]*><span class="source /
     );

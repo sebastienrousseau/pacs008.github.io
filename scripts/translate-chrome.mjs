@@ -26,7 +26,7 @@ const REGIONS = [
   /<div class="article-meta">[\s\S]*?<\/div>/i,
   // The footer repeats most of the navigation and adds its own headings, so a
   // locale page previously ended in a fully English site map.
-  /<footer[^>]*class="?footer"?[\s\S]*?<\/footer>/i,
+  /<footer[^>]*class="[^"]*\bfooter\b[^"]*"[\s\S]*?<\/footer>/i,
 ];
 
 function escapeRe(s) {
