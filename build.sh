@@ -43,6 +43,7 @@ cp -R docs/* docs_build/
 # Strip non-content files or subdirectories from content directory
 rm -rf docs_build/public
 find docs_build -name 'README.md' -delete
+rm -f docs_build/WEBSITE-RUNBOOK.md
 
 # Patch ssg frontmatter on docs_build
 node scripts/patch-ssg-frontmatter.mjs docs_build
@@ -68,6 +69,9 @@ node scripts/generate-sitemap.mjs
 if [ -d static ]; then
   cp -R static/* public/ 2>/dev/null || true
 fi
+
+# Fixes ssg does not make: nested copies, the 404 page, security.txt
+node scripts/post-build.mjs
 
 # Clean up temporary build directory
 rm -rf docs_build

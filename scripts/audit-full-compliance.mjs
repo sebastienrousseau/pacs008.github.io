@@ -70,7 +70,9 @@ for (const filePath of htmlFiles) {
     seoErrors++;
   }
 
-  if (!/rel=["']?canonical["']?/i.test(content)) {
+  // The 404 page is served at whatever path was missed and is noindex, so it
+  // names no canonical URL (scripts/post-build.mjs); every other page must.
+  if (relPath !== "404.html" && !/rel=["']?canonical["']?/i.test(content)) {
     console.error(`[SEO ERROR] Missing canonical link in: ${relPath}`);
     seoErrors++;
   }

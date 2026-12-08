@@ -53,8 +53,13 @@ const RETIRED = { try: "/live/" };
 
 const failures = [];
 
-/** A route is present if <dir>/index.html exists. */
+/**
+ * A route is present if <dir>/index.html exists. The English 404 is the one
+ * exception: scripts/post-build.mjs publishes it as the root 404.html, which
+ * the host serves for any unmatched path.
+ */
 function present(...parts) {
+  if (parts.length === 1 && parts[0] === "404") return existsSync(join(publicDir, "404.html"));
   return existsSync(join(publicDir, ...parts, "index.html"));
 }
 
