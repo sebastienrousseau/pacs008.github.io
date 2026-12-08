@@ -63,23 +63,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      # Pending: themes/settlement is not yet published in ssg-themes.github.io.
-      # Set this to the commit that adds it. While it reads PENDING the job
-      # only reports that the pin is missing; it compares nothing.
-      THEME_SHA: "PENDING-settlement"
+      THEME_SHA: "1d1ee165856e380a75e92c03bd0d2a9c06ade868"
     steps:
-      - name: Report a missing theme pin
-        if: startsWith(env.THEME_SHA, 'PENDING')
-        run: echo "::warning::THEME_SHA is not pinned yet; _layouts/ is not compared with themes/settlement."
-
       - name: Checkout Code
-        if: ${{ !startsWith(env.THEME_SHA, 'PENDING') }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Check out the theme at its pinned commit
-        if: ${{ !startsWith(env.THEME_SHA, 'PENDING') }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sebastienrousseau/ssg-themes.github.io
@@ -88,7 +79,6 @@ jobs:
           persist-credentials: false
 
       - name: Diff _layouts/ against the theme
-        if: ${{ !startsWith(env.THEME_SHA, 'PENDING') }}
         run: |
           make theme-sync THEME_DIR=.theme/themes/settlement
           if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
