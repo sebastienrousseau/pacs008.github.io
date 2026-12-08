@@ -22,16 +22,18 @@
  *                   lowercased, so every one before the block shifts the
  *                   slice and the valid JSON-LD on Turkish pages is reported
  *                   unparseable. Outside script and style the character is
- *                   written as &#304;, which a browser renders identically.
+ *                   written as &#304;, which a browser renders identically
+ *                   (scripts/dotted-i.mjs; an HTML parser finds where script
+ *                   and style end).
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "fs";
 import { join } from "path";
+import { encodeDottedCapitalI } from "./dotted-i.mjs";
 
 const publicDir = join(process.cwd(), "public");
 const NESTED_COPIES = ["sitemap.xml", "rss.xml", "news-sitemap.xml", "robots.txt", "manifest.json"];
 const ROBOTS_META = /<meta name="?robots"? content="[^"]*">/g;
 const NOINDEX = '<meta name="robots" content="noindex, follow">';
-const RAW_TEXT = /(<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>)/i;
 
 /** Every index.html below dir, as absolute paths. */
 function pages(dir) {
@@ -100,15 +102,11 @@ function publishSecurityTxt() {
 }
 
 /** Write U+0130 as a character reference outside script and style. */
-function encodeDottedCapitalI(htmlFiles) {
+function encodeDottedCapitalIPages(htmlFiles) {
   let changed = 0;
   for (const file of htmlFiles) {
     const html = readFileSync(file, "utf8");
-    if (!html.includes("İ")) continue;
-    const parts = html.split(RAW_TEXT);
-    const out = parts
-      .map((part, i) => (i % 2 === 1 ? part : part.replaceAll("İ", "&#304;")))
-      .join("");
+    const out = encodeDottedCapitalI(html);
     if (out !== html) {
       writeFileSync(file, out);
       changed += 1;
@@ -120,7 +118,7 @@ function encodeDottedCapitalI(htmlFiles) {
 const removed = dropNestedCopies(pages(publicDir));
 publishNotFound();
 publishSecurityTxt();
-const encoded = encodeDottedCapitalI(pages(publicDir));
+const encoded = encodeDottedCapitalIPages(pages(publicDir));
 console.log(
   `Post-build: removed ${removed} nested copies, published 404.html (noindex) ` +
     `and /.well-known/security.txt, encoded U+0130 in ${encoded} page(s).`

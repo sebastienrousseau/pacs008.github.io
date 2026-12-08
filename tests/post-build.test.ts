@@ -44,8 +44,14 @@ describe("Post-build: ssg audit offsets", () => {
   // a character reference so the slice lands on the block.
   it("writes U+0130 as &#304; outside script and style on Turkish pages", () => {
     const html = readFileSync(resolve(DIST, "tr", "iletisim", "index.html"), "utf-8");
-    const outside = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
-    expect(outside).not.toContain("İ");
-    expect(outside).toContain("&#304;");
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const rawText = [...doc.querySelectorAll("script, style")]
+      .map((el) => el.textContent ?? "")
+      .join("");
+    const count = (s: string) => s.split("İ").length - 1;
+    // Every literal U+0130 left in the file is inside script or style.
+    expect(count(html)).toBe(count(rawText));
+    expect(html).toContain("&#304;");
+    expect(doc.body.textContent).toContain("İ");
   });
 });
