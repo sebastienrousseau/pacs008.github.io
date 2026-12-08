@@ -7,3 +7,4 @@ public/
 
 # Diagnostic screenshots from scripts/check-mobile-overflow.mjs --screenshots
 audit/mobile_*.png
+.wrangler/
