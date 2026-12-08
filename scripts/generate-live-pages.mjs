@@ -4,10 +4,11 @@
  * The workbench is the site's main call to action and was English-only, so a
  * reader who followed "Voir en direct" from a French page landed in English.
  *
- * The page's substance is data/workbench.html, written as the body of each page
- * under the theme's "app" layout, with the workbench scripts named in
- * `page_scripts`. Its prose is translated after the build by
- * scripts/translate-live.mjs, because ssg has no per-locale template.
+ * The page's substance is data/workbench.html, written unchanged as the body
+ * of each page under the theme's "app" layout, with the workbench scripts named
+ * in `page_scripts`. Its prose is translated after the build by
+ * scripts/translate-live.mjs (every data-i18n element), because ssg has no
+ * per-locale template.
  *
  * The short security note (lw_sec_*) is no longer written: the workbench layout
  * never rendered a Markdown body, so the page keeps exactly the content it
@@ -46,12 +47,18 @@ function copyFor(locale) {
 }
 
 /**
- * The workbench body: one Markdown HTML block. Comments are dropped and blank
- * lines removed, since a blank line would end the block and hand the rest to
- * the Markdown parser.
+ * The workbench body: one Markdown HTML block. Blank lines are removed, since
+ * a blank line would end the block and hand the rest to the Markdown parser.
+ * The file holds no HTML comments: one would ship on every workbench page, so
+ * notes about it belong here and the build stops on a comment rather than
+ * trying to strip it.
  */
-const WORKBENCH = readFileSync(join(process.cwd(), "data", "workbench.html"), "utf8")
-  .replace(/<!--[\s\S]*?-->/g, "")
+const WORKBENCH_SOURCE = readFileSync(join(process.cwd(), "data", "workbench.html"), "utf8");
+if (WORKBENCH_SOURCE.includes("<!--")) {
+  console.error("generate-live-pages: data/workbench.html must not contain an HTML comment");
+  process.exit(1);
+}
+const WORKBENCH = WORKBENCH_SOURCE
   .split("\n")
   .filter((line) => line.trim() !== "")
   .join("\n");
