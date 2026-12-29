@@ -8,6 +8,9 @@ It sits at the repository root rather than in `docs/`, because `docs/` is
 this site's content directory and ssg would publish it as a page.
 
 ## 1. Hosting and deploy
+- [x] Workers named by product and type
+  (2026-12-29: `pacs008` is now `pacs008-site` and `pacs008-preview` is now
+  `pacs008-site-preview`; earlier entries use the old names.)
 - [x] wrangler config: preview and env.production, route pacs008.com/*
   (2026-12-08: `wrangler.jsonc`; `wrangler deploy --dry-run` for both
   environments read the assets and the Worker without error)
